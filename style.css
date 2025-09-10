@@ -13,9 +13,10 @@ body {
 /* nav bar */
     nav{
             background-color: rgb(33, 33, 159);
-            height: 130px;
+            height: 150px;
             border: 1px solid blue;
             border-radius: 10px;
+            width: 100%;
     }
    
     h1{
@@ -190,6 +191,7 @@ body {
       border: 1px solid blue;
       border-radius: 10px;
       height: 50px;
+      width: 100%;
     }
     footer p{
       margin-top: 12px;
