@@ -204,23 +204,22 @@ body {
    align-items: center;
   }
    nav{
-    width: 288px;
+    width: 290px;
     height: 150px;
   }
    h1 {
-    font-size: 12px;
-    text-align: left;   /* moves text left on mobile */
+    font-size: 16px;
+    text-align: center;   /* moves text left on mobile */
     margin-left: 10px;
     width: 100%;
   }
   
   .header {
     flex-direction: column;
-    margin-left: 10px;
   }
 
   .main {
-    font-size: 12px;
+    font-size: 11px;
     text-align: left;
     margin: 10px;
     width: 100%;
@@ -231,15 +230,15 @@ body {
   }
 
   button {
-    font-size: 12px;
-    height: 22px;
-    width: 60px;
+    font-size: 14px;
+    height: 28px;
+    width: 70px;
   }
   .img{
-     width:270px;
+     width:280px;
   }
   #image1, #image2, #image3{
-    width: 100px;
+    width: 160px;
     height: 120px;
   }
   section{
