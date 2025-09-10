@@ -207,9 +207,9 @@ body {
     height: 150px;
   }
    h1 {
-    font-size: 20px;
+    font-size: 24px;
     text-align: left;   /* moves text left on mobile */
-    margin-left: 10px;
+    margin-left: 30px;
     width: 100%;
   }
   
@@ -243,19 +243,19 @@ body {
     margin-left: 30%;
   }
   .About{
-    font-size: 12px;
+    font-size: 18px;
     width: 100%;
   }
    .features{
     flex-direction:column;
    }
   .fetures1, .fetures2, .fetures3, .fetures4{
-    font-size:12px;
+    font-size:18px;
     width: 100%;
     background-color: antiquewhite;
   }
   .workflow{
-    font-size: 12px;
+    font-size: 18px;
   }
   footer {
     width: 440px;
