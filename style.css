@@ -56,7 +56,7 @@ body {
     }
 
  .main a{
-           margin-left: 50px;
+           margin-left: 40px;
            color: white;
            text-decoration: none;
     }
@@ -64,8 +64,7 @@ body {
  /* image */
      .img {
       display: flex;
-      gap: 15px;
-      margin: 20px;
+      margin: 10px;
     }
 
     #image1 {
@@ -154,7 +153,7 @@ body {
     }
 
 /* about  */
-    .overview{
+    .About{
       font-size: 18px;
     }
 
@@ -167,7 +166,8 @@ body {
       border: 20px solid rgb(246, 242, 242);
       border-radius: 20px;
       font-size: 18px;
-      margin-left: 20px;
+      margin-left: 18px;
+       background-color: antiquewhite
     }
   
     /* work flow*/
@@ -197,4 +197,74 @@ body {
       font-size: 18px;
     }
 
+@media(max-width:768px){
+  body{
+    font-family: ari;
+    width: 100%;
+   align-items: center;
+  }
+   nav{
+    width: 288px;
+    height: 150px;
+  }
+   h1 {
+    font-size: 12px;
+    text-align: left;   /* moves text left on mobile */
+    margin-left: 10px;
+    width: 100%;
+  }
+  
+  .header {
+    flex-direction: column;
+    margin-left: 10px;
+  }
 
+  .main {
+    font-size: 12px;
+    text-align: left;
+    margin: 10px;
+    width: 100%;
+    text-align: center;
+  }
+  .main a{
+      color:red;
+  }
+
+  button {
+    font-size: 12px;
+    height: 22px;
+    width: 60px;
+  }
+  .img{
+     width:270px;
+  }
+  #image1, #image2, #image3{
+    width: 100px;
+    height: 120px;
+  }
+  section{
+    margin-left: 15px;
+  }
+  .About{
+    font-size: 10px;
+  }
+   .features{
+    flex-direction:column;
+   }
+  .fetures1, .fetures2, .fetures3, .fetures4{
+    font-size:12px;
+    width: 100%;
+    background-color: antiquewhite;
+  }
+  .workflow{
+    font-size: 12px;
+  }
+  footer {
+    width: 288px;
+  }
+ 
+   footer p{
+    font-size: 12px;
+    margin-left: 5px;
+   }
+}
