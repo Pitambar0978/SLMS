@@ -1,103 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student leave Management</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Leave Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            background: #f8f9fc;
+            color: #333;
+        }
+        
+        nav {
+            background: #2d3436;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #00cec9;
+        }
+        
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            background: #00cec9;
+            color: #fff;
+            transition: 0.3s;
+        }
+        
+        .btn:hover {
+            background: #0984e3;
+        }
+        
+        .features {
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .features h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #2d3436;
+        }
+        
+        .feature-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .card h3 {
+            margin-bottom: 15px;
+            color: #0984e3;
+        }
+        
+        footer {
+            background: #2d3436;
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+        }
+    </style>
 </head>
+
 <body>
-  <!-- nav bar -->
-      <nav>
-        <!-- header -->
-         <div class="header">
-          <h1>Students Leave Management System</h1>
-           <div class="button">
-          <button><a href="login.html">Login</a> </button>
-          <button><a href="#">Sign Up</a> </button>
-       </div>
-       </div>
-     <!-- main -->
-        <div class="main">
-          <a href="#About">About</a>
-          <a href="#features">Features</a>
-          <a href="#workflow">Work Flow</a>
-          <a href="#register">Login</a> 
-        </div>
-      </nav>
-   <!-- image  -->
-  <div class="img">
-    <div id="image1"></div>
-    <div id="image2"></div>
-    <div id="image3"></div>
-  </div>
-
-
-     <!-- About -->
-    <section id="About">
-        <div class="About">
-           <h2>About</h2>
-           <p>The Student Leave Management System is a digital platform designed to simplify and automate the leave request 
-              and approval process in colleges/universities. Students can apply for leave online, faculty can review requests, 
-              and admins can maintain records—all in one place.
-            </p>
-       </div>
-     </section>
-     
-<!-- key fetures -->
-     <section id="features">
-      <h2>Key Features</h2>
-           <div class="features">
-
-             <div class="fetures1">
-                <h3>Online Leave Application</h3>
-                <p>Students can submit leave requests with details such as reason, date, and duration</p>
-             </div>
-
-             <div class="fetures2">
-                <h3>Faculty/Advisor Approval</h3>
-                <p>Requests are automatically forwarded to class teachers or advisors for approval.</p>
-             </div>
-
-            <div class="fetures3">
-                <h3><a href="#">Status Tracking  &rarr;</a></h3>
-                <p>Students can check whether their leave is approved, pending, or rejected in real-time.</p>
-             </div>
-
-             <div class="fetures4">
+    <nav>
+        <h1>SLMS</h1>
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#login">Login</a></li>
+        </ul>
+    </nav>
+    <section class="hero" id="hero">
+        <h2>Student Leave Management System</h2>
+        <p>Manage student leave applications with ease and efficiency.</p>
+        <button class="btn" onclick="scrollToSection('features')">Explore Features</button>
+    </section>
+    <section class="features" id="features">
+        <h2>Why Choose Our System?</h2>
+        <div class="feature-box">
+            <div class="card">
+                <h3>Easy Application</h3>
+                <p>Students can apply for leave online with just a few clicks.</p>
+            </div>
+            <div class="card">
                 <h3>Admin Dashboard</h3>
-                <p>Administrators can manage all student leave records, generate reports, and maintain transparency.</p>
-             </div>
-           </div>
-     </section>
-
-     <!-- work flow -->
-      <section id="workflow">
-        <div class="workflow">
-          <h2>Work flow</h2>
-          <ol>
-            <li><b>Student:</b> Logs in and applies for leave by filling the form.</li>
-            <li><b>Faculty:</b> Reviews the application and approves/rejects based on policy.</li>
-            <li><b>Admin:</b> Gets access to all leave records for monitoring and reporting.</li>
-            <li><b>Student:</b> Receives notification of leave status.</li>
-          </ol>
+                <p>Admins can review, approve, or reject leave requests instantly.</p>
+            </div>
+            <div class="card">
+                <h3>Notifications</h3>
+                <p>Get instant notifications for leave status updates.</p>
+            </div>
+            <div class="card">
+                <h3>Reports</h3>
+                <p>Generate leave reports to monitor attendance trends.</p>
+            </div>
         </div>
-      </section>
+    </section>
+    <section class="features" id="login">
+        <h2>Get Started</h2>
+        <p>Click below to login or register as a student or admin.</p>
+      <button class="btn" onclick="goToLogin()">Login</button>
+      <button class="btn" onclick="goToSignup()">Signup</button>
+    </section>
+    <footer>
+        <p>&copy; 2025 Student Leave Management System. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+          function goToLogin() {
+    alert('Redirecting to Login Page...');
+    window.location.href = 'login.html'; // change to your login page path
+  }
 
-    <!-- login/register -->
-     <section id="register">
-        <div class="register">
-           <h2> Login/Register</h2>
-           <p>Select your role to Continue:</p>
-           <div class="button">
-            <button><a href="#"> Admin </a> </button>
-            <button><a href="#"> Faculity </a> </button>
-            <button><a href="#"> Student</a> </button>
-           </div>
-         </div>
-     </section>
-     <footer>
-      <p> &copy 2025 Student Leave Management System | Designed for Educational Institutions.</p>
-     </footer>
-    </body>
+  function goToSignup() {
+    alert('Redirecting to Signup Page...');
+    window.location.href = 'signup.html'; // change to your signup page path
+  }
+    </script>
+
+</body>
+
 </html>
