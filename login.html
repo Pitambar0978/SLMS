@@ -183,48 +183,64 @@
       border-radius: 10px;
     }
 
-    /* Responsive Design */
-    @media (max-width: 480px) {
-    
-      .container {
-        padding: 20px;
-        margin-left: 50px;
-        margin-top: 150px;
-      }
-      #para{
-      margin-left: 200px;
-      }
-        nav {
-      align-items: center;
-      justify-content: center;
-    }
-      #login {
-        font-size: 1.6rem;
-      }
-      .main input {
-        font-size: 0.9rem;
-      }
-      button {
-        width: 85%;
-      }
-      button:hover {
-        font-size: 0.9rem;
-      }
-      .links {
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
-        font-size: 0.85rem;
-      }
-      .options{
-        flex-direction:row;
-        gap: 10px;
-      }
-      footer{
-       width:430px;
-       margin-top: 150px;
-      }
-    }
+  /* Responsive Design for Mobile Devices */
+@media (max-width: 480px) {
+  .container {
+    padding: 20px;
+    margin: 100px auto 0 auto; /* Center container horizontally */
+    width: 90%; /* Make container responsive */
+  }
+
+  #para {
+    margin: 20px 0;
+    text-align: center; /* Center paragraph text */
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #login {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  .main input {
+    font-size: 0.9rem;
+    width: 100%; /* Full width input */
+    box-sizing: border-box;
+  }
+
+  button {
+    width: 100%; /* Full width button */
+    font-size: 1rem;
+  }
+
+  button:hover {
+    font-size: 1rem;
+  }
+
+  .links {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+  }
+
+  .options {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  footer {
+    width: 100%;
+    margin-top: 50px;
+    text-align: center;
+  }
+}
+
   </style>
 </head>
 <body>
