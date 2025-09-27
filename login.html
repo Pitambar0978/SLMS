@@ -97,8 +97,6 @@
   #btn1, #btn2, #btn3 {
     text-decoration: none;
     padding: 8px 15px;
-    background-color:transparent;
-    color:black;
     border-radius: 20px;
     box-shadow: 3px 2px 6px rgb(72, 72, 71);
     font-weight: bold;
@@ -148,10 +146,19 @@
       margin-top: 55px;
     }
 
-    button:hover {
+    button:hover, #signup:hover{
       font-weight: bolder;
       background-color: green;
       transform: translateY(-5px);
+    }
+    #signup {
+    margin-top: 30px;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    box-shadow: 3px 2px 6px rgb(72, 72, 71);
+    transition: background 0.3s ease;
+    color: black;
     }
 
     .links {
@@ -181,6 +188,10 @@
       font-size: 0.9rem;
       border-radius: 10px;
     }
+    .processing {
+    cursor: wait; /* Shows the spinning wheel */
+}
+
 
   /* Responsive Design for Mobile Devices */
 @media (max-width: 480px) {
@@ -253,6 +264,7 @@
       <img id="image" src="https://png.pngtree.com/png-clipart/20240619/original/pngtree-an-open-book-logo-png-image_15367612.png" alt="logo">
       <h1 id="login">ogin</h1>
     </nav>
+    
     <div class="options">
       <a href="#" id="btn1" onclick="changeplaceholder('admin', this)">ADMIN</a>
        <a href="#" id="btn2" onclick="changeplaceholder('faculty', this)">FACULTY</a>
@@ -261,9 +273,10 @@
     
            <div class="main">
            <input type="text" id="input" placeholder="Enrollment No. / Mobile No." required>
-           <input type="password" placeholder="Password" required>
+          <input type="password" id="password" placeholder="Password" required>
            <button> Login</button>
            </div>
+           <a  id="signup" href="signup.html">Register Now</a>
        
     <div class="links">
       <a href="#">Forgot Password</a>
@@ -274,39 +287,70 @@
   <footer>
     <p>&copy; 2025 Student Leave Management System. All rights reserved.</p>
   </footer>
+
+  <!-- JAVA SCRIPT -->
   <script>
-    // for changing placeholder
-    function changeplaceholder(value, element){
-     let change= document.getElementById("input")
-      if(value === "admin"){
-        change.placeholder="Admin Username";
-      }
-      else if(value === "faculty"){
-      change.placeholder=" Faculty Username";
-      }
-      else{
-       change.placeholder="Enrollment No. / Mobile No.";
-      }
+    let selectedUserType = "students"; // default selected user type
+
+// for changing placeholder
+function changeplaceholder(value, element){
+    selectedUserType = value; // store selected user type
+    let change = document.getElementById("input");
+
+    if(value === "admin"){
+        change.placeholder = "Admin Username";
+    }
+    else if(value === "faculty"){
+        change.placeholder = "Faculty Username";
+    }
+    else{
+        change.placeholder = "Enrollment No. / Mobile No.";
+    }
+
     // Remove active class from all buttons
     document.querySelectorAll('.options a').forEach(btn => {
-      btn.classList.remove('active-btn');
-       btn.style.backgroundColor = "transparent"; 
-       btn.style.color="black"
-
+        btn.classList.remove('active-btn');
+        btn.style.backgroundColor = "transparent"; 
+        btn.style.color="black";
     });
 
-    // Awhen button is cliked
+    // Add active class to clicked button
     element.classList.add('active-btn');
-     element.style.backgroundColor = "green"; // ✅ green background
+    element.style.backgroundColor = "green"; 
     element.style.color = "white";           
-    }
-//by default students is selected
-    window.onload = function() {
+}
+
+// Default: students selected
+window.onload = function() {
     const studentsBtn = document.getElementById('btn3');
     changeplaceholder('students', studentsBtn);
 };
 
-      
+// Login button click
+document.querySelector("button").addEventListener("click", function() {
+    const username = document.getElementById("input").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    // Simple front-end authentication (demo only)
+    const credentials = {
+        "admin": {id: "Admin0978", pass: "admin@123"},
+        "faculty": {id: "bhavesh@123", pass: "faculty@123"},
+        "students": {id: "9229569437", pass: "9798"}
+    };
+
+    if(username === credentials[selectedUserType].id && password === credentials[selectedUserType].pass){
+        if(selectedUserType === "admin"){
+            window.location.href = "admin.html";
+        } else if(selectedUserType === "faculty"){
+            window.location.href = "index..html";
+        } else {
+            window.location.href = "students_dashboard.html";
+        }
+    } else {
+        alert("Invalid ID or Password!");
+    }
+});
+
   </script>
 </body>
 </html>
