@@ -179,7 +179,6 @@
       text-align: center;
       padding: 10px;
       font-size: 0.9rem;
-   
       border-radius: 10px;
     }
 
@@ -187,7 +186,6 @@
 @media (max-width: 480px) {
   .container {
     padding: 20px;
-    margin: 70px auto 0 auto; /* Center container horizontally */
     width: 90%; /* Make container responsive */
   }
 
@@ -197,14 +195,19 @@
   }
 
   nav {
-    flex-direction: column;
+    flex-direction: rows;
     align-items: center;
     justify-content: center;
+
   }
 
   #login {
     font-size: 1.5rem;
     text-align: center;
+  }
+  #image {
+    width: 50px;
+    height: 50px;
   }
 
   .main input {
