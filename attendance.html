@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance</title>
+    <style>
+      *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:monospace;
+}
+nav{
+    background-color:rgb(49, 49, 50);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    display: flex; 
+    width: 100%;  
+}
+nav h1{
+    color:wheat;
+    font-size:2rem;
+    margin-top: 20px;
+    margin-left: 280px;
+}
+#image{
+      width: 60px;
+      height: 60px;
+      margin-top: 0px;
+      margin-left: 20px;
+}
+
+#logo{
+    font-size: 40px;
+    color: white; 
+    margin-top: 5px;
+}
+
+#logo::Before{
+    content: "S";
+    color: red;
+}
+#current-date{
+    margin-top: 10px;
+    margin-left: 150px;
+    font-size: 1.6rem;
+    box-shadow: 5px 5px 10px rgb(79, 79, 80);
+    border: 2px solid rgb(96, 96, 97);
+    border-radius: 20px;
+    width: 15%;
+    height: 38px;
+}
+#idno{
+    color: rgb(219, 203, 203);
+    margin-left: 400px;
+    margin-top: 10px;
+    font-size: 2rem;
+     box-shadow: 5px 5px 10px rgb(79, 79, 80);
+    border: 2px solid rgb(96, 96, 97);
+    border-radius: 20px;
+    width: 15%;
+    height: 38px;
+}
+.photo{
+    width: 60px;
+    height: 60px;
+    font-size: 3rem;
+    margin-left:18%;
+    border-radius: 50%;
+    border: 1px solid rgb(238, 212, 212);
+}
+#name{
+    font-size:2rem;
+    margin-left: 20px;
+    color: white;
+}
+/* main */
+.main{
+        display: flex;
+}
+/* menu*/
+.menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    background-color: #2d3436;
+    height: 85vh;
+    position: relative;
+    transition: transform 0.3s ease;
+    width: 19%;
+}
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            background: rgb(100, 100, 100);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: red;
+            color: white;
+        }
+
+        /* Hide menu when closed */
+        .menu.hidden {
+            transform: translateX(-100%);
+        }
+
+        /* Add a small toggle button (hamburger) to open menu */
+        .menu-toggle {
+            font-size: 30px;
+            color: white;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+  .btn {
+    text-decoration: none;
+    color:white;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color:transparent;
+    border: 2px solid #515d60;
+    box-shadow: 5px 5px 10px #686b6c;
+    border-radius: 50px;
+    width: 90%;
+    height: 45px;
+    text-align: center;
+    transition: 0.3s ease;
+  
+}
+
+.btn:hover {
+    background-color: rgb(6, 196, 196);
+    box-shadow: 5px 5px 10px rgb(67, 39, 39);
+    transform: translateY(-5px);
+    font-weight: bold;
+}
+/* container */
+.container{
+ width: 70%;
+ padding: 10px;
+ background-color: transparent;
+ border: 2px solid rgb(215, 215, 216);
+ box-shadow: 5px 5px 10px rgb(229, 232, 234);
+ border-radius: 50px;
+ margin-left: 100px;
+ height: 78vh;
+ margin-top: 23px;
+ 
+}
+/* welcome */
+.welcome{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;  
+    margin-top: 2%;
+    margin-left: 20%;
+}
+.welcome h2{
+    font-size:3rem;
+    margin-left: 210px;
+}
+.welcome big{
+    color: rgb(119, 119, 87);
+     margin-left: 100px;
+}
+.options{
+    display: flex;
+    justify-content: space-around;
+    margin-top:100px;
+    gap: 30px;
+}
+.options2{
+    display: flex;
+    justify-content: space-around;
+    margin-top:70px;
+   
+}
+.record{
+
+    font-size:2.2rem;
+    font-weight: bold;
+    text-align: center;
+    
+}
+    #department, #batch ,#semester, #percenatge{
+    height: 35px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.5);
+    border: none;
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-left: 20px;
+    margin-top: 20px;
+}
+select{
+    color: rgb(17, 33, 46);
+    background-color: transparent;
+    box-shadow: 5px 5px 10px rgb(132, 129, 129);
+}
+#btn{
+    background-color:transparent;
+    margin-top: 40px;
+    width: 15%;
+    height: 5vh;
+    border-radius: 20px;
+    border: none;
+    box-shadow: 5px 5px 10px #686b6c;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+#btn:hover{
+    background-color: rgb(6, 196, 196);
+    box-shadow: 5px 5px 10px rgb(67, 39, 39);
+    transform: translateY(-10px);
+    font-weight: bold;
+}
+/* Table Styling */
+table {
+    width: 95%;
+    margin: 40px auto;
+    border-collapse: collapse;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+    font-size: 1.2rem;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table th {
+    background-color: #2d3436;
+    color: white;
+    text-align: center;
+    font-size: 1.3rem;
+    padding: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+table tr:nth-child(even) {
+    background-color: #f8f8f8;
+}
+
+table tr:hover {
+    background-color: #d6f5f5;
+    transition: 0.3s ease;
+}
+  footer  {
+            background: #2d3436;
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            font-size: 1.4rem; 
+        }
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
+
+    nav {
+        flex-direction: column;
+        padding: 10px;
+        text-align: center;
+    }
+
+    nav h1 {
+        font-size: 1.5rem;
+        margin-left: 0;
+        margin-top: 10px;
+    }
+
+    #image, .photo {
+        width: 40px;
+        height: 40px;
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+    }
+
+    #logo {
+        font-size: 2.5rem;
+        margin-top: 0;
+    }
+
+    #current-date, #idno {
+        width: 80%;
+        margin: 5px auto;
+        font-size: 1rem;
+        height: 30px;
+    }
+
+    #name {
+        font-size: 1.5rem;
+        margin-left: 0;
+        text-align: center;
+    }
+
+    .main {
+        flex-direction: column;
+    }
+
+    .menu {
+        width: 70%;
+        gap: 15px;
+        height: auto;
+        position: relative;
+    }
+
+    .btn {
+        font-size: 1rem;
+        width: 90%;
+        height: 40px;
+    }
+
+    .container {
+        width: 95%;
+        margin: 15px auto;
+        height: auto;
+        border-radius: 25px;
+        padding: 10px;
+    }
+
+    .welcome {
+        margin-left: 0;
+        text-align: center;
+    }
+
+    .welcome h2 {
+        font-size: 2rem;
+        margin-left: 0;
+    }
+
+    .welcome big {
+        font-size: 1rem;
+        margin-left: 0;
+        display: block;
+    }
+
+    .options, .options2 {
+        flex-direction: column;
+        gap: 15px;
+        width: 90%;
+        margin: 20px auto;
+    }
+
+    #department, #batch, #semester, #percenatge {
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 1rem;
+        margin-top: 10px;
+    }
+
+    #btn {
+        width: 60%;
+        height: 40px;
+        font-size: 1.2rem;
+        margin: 20px auto;
+        display: block;
+    }
+
+    table {
+        width: 100%;
+        font-size: 1rem;
+    }
+
+    table th, table td {
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+
+    footer {
+        font-size: 1rem;
+        padding: 10px;
+    }
+}
+
+    </style>
+</head>
+<body>
+<nav>
+    <span class="menu-toggle" onclick="openMenu()">☰</span>
+    <img  id="image" src="https://png.pngtree.com/png-clipart/20240619/original/pngtree-an-open-book-logo-png-image_15367612.png" alt="logo">
+     <p id="logo">LMS</p>
+      <span id="current-date"></span>
+    <h1>Admin Dashboard</h1>
+    <p id="idno"> ID No.: AD2078</p>
+   
+</nav>
+<!-- main  -->
+<div class="main">
+    <!-- menu -->
+  <div class="menu" id="sidebar">
+      <span class="close-btn" onclick="closeMenu()">×</span>
+     <div class="photo">👥</div>
+    <p id="name">Abhay Kumar</p>
+    <a href="admin.html" class="btn">🏠 Home</a>
+    <a href="attendance.html" class="btn">📊 Attendance Records</a>
+    <a href="about.html" class="btn">🗓 About</a>
+    <a href="help.html" class="btn">❓Help</a>
+    <a href="login.html" class="btn">🔑Logout</a>
+   </div>
+
+   
+
+<!-- container -->
+ <div class="container">
+           <!-- welcome  -->
+        <div class="welcome">
+            <h2>Welcome, Abhay 👋</h2>
+            <big>Manage student leave requests and oversee the system efficiently.</big>
+        </div>
+        <div class="options">
+        <div class="record">
+            <p>Department :-</p>
+            <select id="department" required onchange="updateBatchAndSemester()" required>
+               <option value="">-- Select Department --</option>
+               <option value="computer-science" data-duration="4">Computer Science & Engineering</option>
+               <option value="civil-engineering" data-duration="4">Civil Engineering</option>
+               <option value="mechanical-engineering" data-duration="4">Mechanical Engineering</option>
+               <option value="electrical-engineering" data-duration="4">Electrical Engineering</option>
+               <option value="electronics-communication" data-duration="4 ">Electronics & Communication Engineering</option>
+               <option value="management" data-duration="2">Management</option>
+               <option value="commerce" data-duration="3">Commerce</option>
+               <option value="pharmacy" data-duration="4">Pharmacy</option>
+               <option value="nursing" data-duration="4">Nursing</option>
+               <option value="law" data-duration="3">Law</option>
+               <option value="education"data-duration="2">Education (B.Ed / M.Ed)</option>
+               <option value="agriculture" data-duration="4">Agriculture</option>
+               <option value="hotel-management" data-duration="3">Hotel Management</option>
+               <option value="paramedical" data-duration="2">Paramedical</option>
+               <option value="arts-science" data-duration="43">Arts & Science</option>
+        </select>
+    </div>
+    <div class="record">
+         <p>Batch :-</p>
+            <select id="batch" name="depart" required>
+            <option value="">-- Select Batch --</option>
+            <option value="2020-2024">2020-2024</option>
+            <option value="2021-2025">2021-2025</option>
+            <option value="2022-2026">2022-2026</option>
+            <option value="2023-2027">2023-2027</option>
+            <option value="2024-2028">2024-2028</option>
+            <option value="2025-2029">2025-2029</option>
+            </select>
+    </div>
+     <div class="record">
+          <p>Semester:-</p>
+            <select id="semester" name="depart" required>
+            <option value="">-- Select Semester --</option>
+            <option value="1st-semester">1st Semester</option>
+            <option value="2nd-semester">2nd Semester</option>
+            <option value="3rd-semester">3rd Semester</option>
+            <option value="4th-semester">4th Semester</option>
+            <option value="5th-semester">5th Semester</option>
+            <option value="6th-semester">6th Semester</option>
+            <option value="7th-semester">7th Semester</option>
+            <option value="8th-semester">8th Semester</option>
+            </select>
+     </div>
+      
+  </div>
+<div class="options2">
+ 
+
+        <button id="btn">Search</button>
+</div>
+<table id="table">
+  <thead>
+    <tr>
+      <th>Serial No.</th>
+      <th>Roll No.</th>
+      <th>Enrollment No.</th>
+      <th>Name</th>
+      <th>Father Name</th>
+      <th>Department</th>
+      <th>Batch</th>
+      <th>Semester</th>
+      <th>Attendance %</th>
+      <th>Admit Card</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+  </div>
+</div>
+
+ <footer>
+        <p>&copy; 2025 Student Leave Management System. All rights reserved.</p>
+    </footer>
+
+  <!-- JAVA SCRIPT -->
+      
+<script>
+     
+      // date show 
+    function showDate() {
+    const dateSpan = document.getElementById("current-date");
+    const now = new Date();
+
+    // Options for formatted date
+    const options = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
+    
+    // Format: Monday, September 28, 2025
+    const formattedDate = now.toLocaleDateString('en-US', options);
+
+    dateSpan.textContent = formattedDate;
+}
+
+// Call once on page load
+showDate();
+
+// Optional: Update every minute
+setInterval(showDate, 60000);
+
+    //menu open close
+    function closeMenu() {
+        document.getElementById("sidebar").classList.add("hidden");
+    }
+
+    function openMenu() {
+        document.getElementById("sidebar").classList.remove("hidden");
+    }
+
+    // department and semester select
+function updateBatchAndSemester() {
+  const departmentSelect = document.getElementById("department");
+  const selectedOption = departmentSelect.options[departmentSelect.selectedIndex];
+  const duration = parseInt(selectedOption.dataset.duration || 0);
+
+  const batchSelect = document.getElementById("batch");
+  const semesterSelect = document.getElementById("semester");
+
+  // Clear old options
+  batchSelect.innerHTML = '<option value="">-- Select Batch --</option>';
+  semesterSelect.innerHTML = '<option value="">-- Select Semester --</option>';
+
+  if (!duration) return; // Exit if no department selected
+
+  // Generate Batches (last 5 years)
+  const currentYear = new Date().getFullYear();
+  for (let i = 0; i < 5; i++) {
+    const startYear = currentYear - i;
+    const endYear = startYear + duration;
+    const batchValue = `${startYear}-${endYear}`;
+    const opt = document.createElement("option");
+    opt.value = batchValue;
+    opt.textContent = batchValue;
+    batchSelect.appendChild(opt);
+  }
+
+  // Generate Semesters
+  const totalSemesters = duration * 2; // Each year has 2 semesters
+  for (let i = 1; i <= totalSemesters; i++) {
+    const opt = document.createElement("option");
+    opt.value = `${i}-semester`;
+    opt.textContent = `${i}${getOrdinal(i)} Semester`;
+    semesterSelect.appendChild(opt);
+  }
+}
+
+// Helper function to add ordinal suffix (1st, 2nd, 3rd, 4th...)
+function getOrdinal(n) {
+  if (n === 1) return "st";
+  if (n === 2) return "nd";
+  if (n === 3) return "rd";
+  return "th";
+}
+
+
+//attenadne name
+
+function closeMenu() {
+    document.getElementById("sidebar").classList.add("hidden");
+}
+
+function openMenu() {
+    document.getElementById("sidebar").classList.remove("hidden");
+}
+
+// ✅ Department & Semester Dropdowns
+function updateBatchAndSemester() {
+  const departmentSelect = document.getElementById("department");
+  const selectedOption = departmentSelect.options[departmentSelect.selectedIndex];
+  const duration = parseInt(selectedOption.dataset.duration || 0);
+
+  const batchSelect = document.getElementById("batch");
+  const semesterSelect = document.getElementById("semester");
+
+  batchSelect.innerHTML = '<option value="">-- Select Batch --</option>';
+  semesterSelect.innerHTML = '<option value="">-- Select Semester --</option>';
+
+  if (!duration) return;
+
+  const currentYear = new Date().getFullYear();
+  for (let i = 0; i < 5; i++) {
+    const startYear = currentYear - i;
+    const endYear = startYear + duration;
+    const opt = document.createElement("option");
+    opt.value = `${startYear}-${endYear}`;
+    opt.textContent = `${startYear}-${endYear}`;
+    batchSelect.appendChild(opt);
+  }
+
+  const totalSemesters = duration * 2;
+  for (let i = 1; i <= totalSemesters; i++) {
+    const opt = document.createElement("option");
+    opt.value = `${i}-semester`;
+    opt.textContent = `${i}${getOrdinal(i)} Semester`;
+    semesterSelect.appendChild(opt);
+  }
+}
+
+function getOrdinal(n) {
+  if (n === 1) return "st";
+  if (n === 2) return "nd";
+  if (n === 3) return "rd";
+  return "th";
+}
+
+// ✅ Sample Students Data
+const students = [
+  // Computer Science & Engineering
+  { roll: "CSE101", enroll: "EN001", name: "Ravi Kumar", father: "Sunil Kumar", dept: "computer-science", batch: "2022-2026", semester: "1-semester", attendance: 80 },
+  { roll: "CSE102", enroll: "EN002", name: "Priya Sharma", father: "Ramesh Sharma", dept: "computer-science", batch: "2022-2026", semester: "1-semester", attendance: 72 },
+  { roll: "CE101", enroll: "EN010", name: "Rahul Yadav", father: "Vikas Yadav", dept: "civil-engineering", batch: "2021-2025", semester: "3-semester", attendance: 65 },
+  { roll: "ME101", enroll: "EN020", name: "Neha Singh", father: "Amit Singh", dept: "mechanical-engineering", batch: "2020-2024", semester: "5-semester", attendance: 85 },
+  { roll: "CSE103", enroll: "EN020", name: "Ravi Kumar", father: "Sunil Kumar", dept: "computer-science", batch: "2022-2026", semester: "1-semester", attendance: 80 },
+  { roll: "CSE104", enroll: "EN023", name: "Priya Sharma", father: "Ramesh Sharma", dept: "computer-science", batch: "2022-2026", semester: "2-semester", attendance: 75 },
+  { roll: "CSE105", enroll: "EN013", name: "Ankit Verma", father: "Vijay Verma", dept: "computer-science", batch: "2023-2027", semester: "1-semester", attendance: 88 },
+
+  // Civil Engineering
+  { roll: "CE103", enroll: "EN012", name: "Rahul Yadav", father: "Vikas Yadav", dept: "civil-engineering", batch: "2021-2025", semester: "3-semester", attendance: 65 },
+  { roll: "CE102", enroll: "EN011", name: "Pooja Singh", father: "Ramesh Singh", dept: "civil-engineering", batch: "2021-2025", semester: "4-semester", attendance: 82 },
+
+  // Mechanical Engineering
+  { roll: "ME104", enroll: "EN029", name: "Neha Singh", father: "Amit Singh", dept: "mechanical-engineering", batch: "2021-2025", semester: "5-semester", attendance: 85 },
+  { roll: "ME102", enroll: "EN021", name: "Rohan Sharma", father: "Sunil Sharma", dept: "mechanical-engineering", batch: "2020-2024", semester: "6-semester", attendance: 78 },
+
+  // Electrical Engineering
+  { roll: "EE101", enroll: "EN030", name: "Sneha Gupta", father: "Amit Gupta", dept: "electrical-engineering", batch: "2022-2026", semester: "2-semester", attendance: 88 },
+  { roll: "EE102", enroll: "EN031", name: "Aditya Singh", father: "Ramesh Singh", dept: "electrical-engineering", batch: "2022-2026", semester: "3-semester", attendance: 90 },
+
+  // Electronics & Communication
+  { roll: "ECE101", enroll: "EN040", name: "Neha Rani", father: "Vikram Rani", dept: "electronics-communication", batch: "2023-2027", semester: "1-semester", attendance: 82 },
+  { roll: "ECE102", enroll: "EN041", name: "Kiran Kumar", father: "Sunil Kumar", dept: "electronics-communication", batch: "2023-2027", semester: "2-semester", attendance: 76 },
+
+  // Management
+  { roll: "MBA101", enroll: "EN050", name: "Varun Sharma", father: "Rajesh Sharma", dept: "management", batch: "2024-2026", semester: "1-semester", attendance: 85 },
+  { roll: "MBA102", enroll: "EN051", name: "Divya Gupta", father: "Amit Gupta", dept: "management", batch: "2024-2026", semester: "2-semester", attendance: 80 },
+
+  // Pharmacy
+  { roll: "PHAR101", enroll: "EN060", name: "Suman Rani", father: "Vikram Rani", dept: "pharmacy", batch: "2021-2025", semester: "3-semester", attendance: 78 },
+  { roll: "PHAR102", enroll: "EN061", name: "Ajay Kumar", father: "Sunil Kumar", dept: "pharmacy", batch: "2021-2025", semester: "4-semester", attendance: 92 },
+
+  // Nursing
+  { roll: "NUR101", enroll: "EN070", name: "Anjali Singh", father: "Rajesh Singh", dept: "nursing", batch: "2022-2026", semester: "1-semester", attendance: 88 },
+  { roll: "NUR102", enroll: "EN071", name: "Rahul Kumar", father: "Vikram Kumar", dept: "nursing", batch: "2022-2026", semester: "2-semester", attendance: 84 },
+
+  // Law
+  { roll: "LAW101", enroll: "EN080", name: "Simran Rani", father: "Sunil Rani", dept: "law", batch: "2023-2026", semester: "1-semester", attendance: 90 },
+  { roll: "LAW102", enroll: "EN081", name: "Amit Singh", father: "Ramesh Singh", dept: "law", batch: "2023-2026", semester: "2-semester", attendance: 86 },
+
+  // Education
+  { roll: "EDU101", enroll: "EN090", name: "Ritika Sharma", father: "Vikram Sharma", dept: "education", batch: "2024-2026", semester: "1-semester", attendance: 82 },
+  { roll: "EDU102", enroll: "EN091", name: "Nikhil Kumar", father: "Amit Kumar", dept: "education", batch: "2024-2026", semester: "2-semester", attendance: 79 },
+
+  // Agriculture
+  { roll: "AGRI101", enroll: "EN100", name: "Priya Rani", father: "Sunil Rani", dept: "agriculture", batch: "2021-2025", semester: "1-semester", attendance: 87 },
+  { roll: "AGRI102", enroll: "EN101", name: "Vikas Kumar", father: "Ramesh Kumar", dept: "agriculture", batch: "2021-2025", semester: "2-semester", attendance: 81 },
+
+  // Hotel Management
+  { roll: "HM101", enroll: "EN110", name: "Ankit Sharma", father: "Vikram Sharma", dept: "hotel-management", batch: "2023-2026", semester: "1-semester", attendance: 83 },
+  { roll: "HM102", enroll: "EN111", name: "Riya Singh", father: "Sunil Singh", dept: "hotel-management", batch: "2023-2026", semester: "2-semester", attendance: 88 },
+
+  // Paramedical
+  { roll: "PM101", enroll: "EN120", name: "Rohit Kumar", father: "Amit Kumar", dept: "paramedical", batch: "2024-2026", semester: "1-semester", attendance: 79 },
+  { roll: "PM102", enroll: "EN121", name: "Sneha Rani", father: "Vikram Rani", dept: "paramedical", batch: "2024-2026", semester: "2-semester", attendance: 85 },
+
+  // Arts & Science
+  { roll: "AS101", enroll: "EN130", name: "Aman Singh", father: "Sunil Singh", dept: "arts-science", batch: "2020-2063", semester: "1-semester", attendance: 80 },
+  { roll: "AS102", enroll: "EN131", name: "Sakshi Rani", father: "Ramesh Rani", dept: "arts-science", batch: "2020-2063", semester: "2-semester", attendance: 88 },
+];
+
+
+
+// ✅ Show Students Based on Selected Filters
+document.getElementById("btn").addEventListener("click", function () {
+    const dept = document.getElementById("department").value;
+    const batch = document.getElementById("batch").value;
+    const semester = document.getElementById("semester").value;
+
+    const tableBody = document.querySelector("#table tbody");
+    tableBody.innerHTML = "";
+
+    if (!dept || !batch || !semester) {
+        tableBody.innerHTML = `<tr><td colspan="10" style="color:red; text-align:center;">⚠ Please select Department, Batch, and Semester</td></tr>`;
+        return;
+    }
+
+    const filtered = students.filter(stu =>
+        stu.dept === dept &&
+        stu.batch === batch &&
+        stu.semester === semester
+    );
+
+    if (filtered.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:red;">No students found for this selection</td></tr>`;
+        return;
+    }
+
+    filtered.forEach((stu, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${stu.roll}</td>
+          <td>${stu.enroll}</td>
+          <td>${stu.name}</td>
+          <td>${stu.father}</td>
+          <td>${stu.dept}</td>
+          <td>${stu.batch}</td>
+          <td>${stu.semester}</td>
+          <td>${stu.attendance}%</td>
+          <td>${stu.attendance >= 75 
+              ? `<button style="background:green;color:white;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;">Generate</button>` 
+              : `<span style="color:gray;">Not Eligible</span>`}</td>
+        `;
+        tableBody.appendChild(row);
+    });
+});
+
+
+
+
+    </script>
+</body>
+</html>
