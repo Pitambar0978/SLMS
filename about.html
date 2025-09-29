@@ -87,7 +87,6 @@ nav{
     align-items: center;
     gap: 40px;
     background-color: #2d3436;
-    height: 85vh;
     position: relative;
     transition: transform 0.3s ease;
     width: 19%;
@@ -208,25 +207,44 @@ nav{
         }
 
         /* Mobile Responsiveness */
-@media (max-width: 480px) {
+@media (max-width: 768px) {
 
     nav h1 {
-        font-size: 1.5rem;
-        margin-left: 50px;
-        margin-top: 10px;
+        font-size: .8rem;
+        margin-left: 10px;
+        margin-top: 0px; 
+        flex-direction: row;
     }
-
-    #current-date, #idno {
-        margin-left: 5px;
-        width: 40%;
-        font-size: 1rem;
+     .menu-toggle{
+        font-size: 1.2rem;
+     }
+    #image{
+        width:30px;
         height: 30px;
     }
-
+    #logo{
+        font-size: 1rem;
+    }
+    #current-date{
+        margin-left: 5px;
+        width: 40%;
+        font-size: .6rem;
+        border-radius: 10px;
+        height: 17px;
+    }
+      #idno {
+        margin-left: 10px;
+        width: 40%;
+        font-size: .6rem;
+        border-radius: 10px;
+        height: 12px;
+    }
     .photo {
         width: 40px;
         height: 40px;
-        margin-left: 10%;
+        margin-top: 10px;
+        font-size: 2rem;
+
     }
 
     #name {
@@ -244,7 +262,12 @@ nav{
         width: 95%;
         height: 40px;
     }
-
+   .close-btn{
+    font-size: 1.5rem;
+    width: 10px;
+    height: 10px;
+   
+   }
     .container {
         width: 90%;
         margin-left: auto;
@@ -269,10 +292,11 @@ nav{
     }
 
     .about-section {
-        margin-left: 10px;
+        margin-left: 5px;
         width: 95%;
         font-size: 1rem;
         padding: 15px;
+       
     }
 
     footer {
@@ -322,14 +346,7 @@ nav{
     The <strong> Student Leave Management System</strong> is a comprehensive platform designed to streamline the process of managing student leaves within an educational institution.<br>
     It allows administrators and faculty to efficiently monitor, approve, or reject leave requests while maintaining accurate records.<br>
     Students can submit leave applications online, ensuring transparency and reducing paperwork.<br>
-    The system provides real-time tracking of leave balances, attendance percentages, and eligibility for various academic activities, such as exams or projects.<br>
-    Faculty and administrators can generate reports instantly, view departmental and batch-wise leave statistics, and make informed decisions.<br>
-    Notifications and alerts keep both students and staff informed about the status of leave applications, ensuring timely communication.<br>
-    The platform supports multiple departments, courses, and academic structures, adapting to the unique requirements of each institution.<br>
-    Built with modern web technologies, it offers an intuitive and responsive interface accessible on desktops, tablets, and mobile devices.<br>
-    Security features ensure that sensitive student data remains protected, with access granted only to authorized personnel.<br>
-    By centralizing leave management, the system reduces administrative workload, improves efficiency, and fosters a transparent, fair, and organized academic environment.<br>
-    Overall, the Student Leave Management System empowers institutions to manage leaves effectively, maintain accurate records, and enhance communication between students and staff.
+ 
 </p>
 
 </div>
