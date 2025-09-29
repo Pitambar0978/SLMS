@@ -11,6 +11,7 @@
     box-sizing: border-box;
     font-family:monospace;
 }
+
 nav{
     background-color:rgb(49, 49, 50);
     color: white;
@@ -159,6 +160,7 @@ nav{
  box-shadow: 5px 5px 10px rgb(229, 232, 234);
  border-radius: 50px;
  margin-left: 100px;
+ margin-bottom: 50px;
  height: 78vh;
  margin-top: 23px;
  
@@ -235,6 +237,107 @@ nav{
 
         
         /* Mobile Responsiveness */
+        @media(max-width:1200px){
+            
+    nav h1 {
+        font-size: .8rem;
+        margin-left: 10px;
+        margin-top: 0px; 
+        flex-direction: row;
+    }
+     .menu-toggle{
+        font-size: 1.2rem;
+     }
+    #image{
+        width:30px;
+        height: 30px;
+    }
+    #logo{
+        font-size: 1rem;
+    }
+    #current-date{
+        margin-left: 5px;
+        width: 40%;
+        font-size: .6rem;
+        border-radius: 10px;
+        height: 20px;
+    }
+      #idno {
+        margin-left: 10px;
+        width: 40%;
+        font-size: .6rem;
+        border-radius: 10px;
+        height: 12px;
+    }
+    .photo {
+        width: 40px;
+        height: 40px;
+        margin-top: 10px;
+        font-size: 2rem;
+
+    }
+
+    #name {
+        font-size: 16px;
+        margin-left: 10px;
+    }
+
+    .menu {
+        width: 60%;
+        gap: 20px;
+    }
+
+    .btn {
+        font-size: 1rem;
+        width: 95%;
+        height: 40px;
+    }
+   .close-btn{
+    font-size: 1.5rem;
+    width: 10px;
+    height: 10px;
+   
+   }
+    .container {
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+        height: auto;
+        margin-top: 15px;
+        padding: 10px;
+        border-radius: 25px;
+    }
+
+    .welcome h2 {
+        font-size: 2rem;
+        margin-left: 0;
+        text-align: center;
+    }
+
+    .welcome big {
+        font-size: 1rem;
+        margin-left: 0;
+        display: block;
+        text-align: center;
+    }
+
+    .about-section {
+        margin-left: 5px;
+        width: 95%;
+        font-size: 1rem;
+        padding: 15px;
+       
+    }
+    .help-section{
+        font-size: 1rem;
+    }
+
+    footer {
+        font-size: 1rem;
+        padding: 10px;
+    }
+}
+        
 @media (max-width: 768px) {
 
     nav h1 {
