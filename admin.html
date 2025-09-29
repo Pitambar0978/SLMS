@@ -87,10 +87,10 @@ nav{
     align-items: center;
     gap: 40px;
     background-color: #2d3436;
-    height: 85vh;
+    
     position: relative;
     transition: transform 0.3s ease;
-    width: 19%;
+
 }
         .close-btn {
             position: absolute;
@@ -213,7 +213,7 @@ h2{
     font-size: 50px;
     font-weight: bolder;
 }
-  footer p {
+  footer  {
             background: #2d3436;
             color: #fff;
             text-align: center;
@@ -222,39 +222,45 @@ h2{
             
         }
 
-        /* Mobile Responsiveness */
-@media (max-width: 480px) {
-
-    nav {
-        flex-direction: column;
-        padding: 10px;
-    }
+           /* Mobile Responsiveness */
+@media (max-width: 768px) {
 
     nav h1 {
-        font-size: 1.5rem;
-        margin-left: 0;
-        margin-top: 10px;
-        text-align: center;
+        font-size: .8rem;
+        margin-left: 10px;
+        margin-top: 0px; 
+        flex-direction: row;
     }
-
-    #image, .photo {
+     .menu-toggle{
+        font-size: 1.2rem;
+     }
+    #image{
+        width:30px;
+        height: 30px;
+    }
+    #logo{
+        font-size: 1rem;
+    }
+    #current-date{
+        margin-left: 5px;
+        width: 40%;
+        font-size: .6rem;
+        border-radius: 10px;
+        height: 17px;
+    }
+      #idno {
+        margin-left: 10px;
+        width: 40%;
+        font-size: .6rem;
+        border-radius: 10px;
+        height: 12px;
+    }
+    .photo {
         width: 40px;
         height: 40px;
-        margin-left: 10px;
-    }
-
-    #logo {
+        margin-top: 10px;
         font-size: 2rem;
-        margin-top: 0;
-    }
 
-    #current-date, #idno {
-        width: 80%;
-        margin-left: auto;
-        margin-right: auto;
-        font-size: 1rem;
-        height: 30px;
-        margin-top: 5px;
     }
 
     #name {
@@ -264,72 +270,76 @@ h2{
 
     .menu {
         width: 60%;
-        gap: 15px;
-        height: auto;
+        gap: 20px;
     }
 
     .btn {
         font-size: 1rem;
-        width: 90%;
+        width: 95%;
         height: 40px;
     }
-
+   .close-btn{
+    font-size: 1.5rem;
+    width: 10px;
+    height: 10px;
+   
+   }
     .container {
-        width: 95%;
-        margin: 15px auto;
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
         height: auto;
-        border-radius: 25px;
+        margin-top: 15px;
         padding: 10px;
-    }
-
-    .welcome {
-        margin-left: 0;
-        text-align: center;
+        border-radius: 25px;
     }
 
     .welcome h2 {
         font-size: 2rem;
         margin-left: 0;
+        text-align: center;
     }
 
     .welcome big {
         font-size: 1rem;
         margin-left: 0;
         display: block;
+        text-align: center;
     }
 
-    .dashboard1, .dashboard2 {
-        flex-direction: column;
-        width: 90%;
-        margin-left: auto;
-        margin-right: auto;
-        margin-top: 50px;
-        gap: 15px;
+    .about-section {
+        margin-left: 5px;
+        width: 95%;
+        font-size: 1rem;
+        padding: 15px;
+       
+    }
+    .dashboard1, .dashboard2{
+        margin-left: 0px;
+        margin-top: 20px;
+         flex-direction: column;
     }
 
-    .dash {
-        width: 100%;
-        height: 120px;
+    .dash{
+        width: 120px;
+        height: 90px;
+        margin-left: 50px;
+       
     }
-
-    .dash p {
-        font-size: 1.2rem;
+    .dash h2{
+        font-size: .8rem;
     }
-
-    #dash1 {
-        font-size: 36px;
+    .dash p{
+        font-size: .8rem;
     }
-
-    h2 {
-        font-size: 1.4rem;
+    #dash1{
+        font-size: 2rem;
     }
-
-    footer p {
+    footer {
         font-size: 1rem;
         padding: 10px;
     }
 }
-
     </style>
 </head>
 <body>
