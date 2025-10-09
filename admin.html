@@ -45,8 +45,8 @@ nav{
     margin-top: 10px;
     margin-left: 100px;
     font-size: 1.6rem;
-    box-shadow: 5px 5px 10px rgb(79, 79, 80);
-    border: 2px solid rgb(96, 96, 97);
+    box-shadow: 0px 0px 1px rgb(79, 79, 80);
+    border: 0px solid rgb(96, 96, 97);
     border-radius: 20px;
     width: 20%;
     height: 38px;
@@ -56,8 +56,8 @@ nav{
     margin-left:200px;
     margin-top: 10px;
     font-size: 2rem;
-    box-shadow: 5px 5px 10px rgb(79, 79, 80);
-    border: 2px solid rgb(96, 96, 97);
+    box-shadow: 0px 0px 1px rgb(79, 79, 80);
+    border: 0px solid rgb(96, 96, 97);
     border-radius: 20px;
     width: 15%;
     height: 38px;
@@ -209,6 +209,13 @@ h2{
     font-size: 1.8rem;
   
 }
+
+  .counter {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #1b1c1c;
+      text-shadow: 0 0 15px #484a49;
+    }
 #dash1{
     font-size: 50px;
     font-weight: bolder;
@@ -492,25 +499,25 @@ h2{
            <div class="dashboard1">
                 <div class="dash">
                     <div  id="dash1"> 👨‍🎓  </div>
-                    <h2>5000</h2>
+                    <div class="counter" id="studentCount1">0</div>
                     <p>Total Students</p>
                 </div>
            
              <div class="dash"> 
                   <div  id="dash1"> 🏫  </div>
-                    <h2>10</h2>
+                <div class="counter" id="studentCount2">0</div>
                     <p>Departments</p>
             </div>
           </div>
           <div class="dashboard2">
              <div class="dash">
                   <div  id="dash1"> ✅  </div> 
-                    <h2>3000</h2>
+               <div class="counter" id="studentCount3">0</div>
                     <p> Presents</p>
              </div>
              <div class="dash">
                   <div  id="dash1"> 🔴</div> 
-                    <h2>2000</h2>
+                   <div class="counter" id="studentCount4">0</div>
                     <p>Absent</p>
              </div>
           </div>
@@ -527,6 +534,8 @@ h2{
   <!-- JAVA SCRIPT -->
       
 <script>
+
+
     // date show 
     function showDate() {
     const dateSpan = document.getElementById("current-date");
@@ -535,17 +544,95 @@ h2{
     // Options for formatted date
     const options = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
     
-    // Format: Monday, September 28, 2025
+    // Format: day, months date and year
     const formattedDate = now.toLocaleDateString('en-US', options);
 
     dateSpan.textContent = formattedDate;
 }
-
-// Call once on page load
+   
 showDate();
-
-// Optional: Update every minute
 setInterval(showDate, 60000);
+
+//COUNTER 1 total students
+const targetCount = 5000;
+const speed = 10; // smaller = faster
+const countElement = document.getElementById("studentCount1");
+
+let count = 0;
+
+const updateCount = () => {
+  const increment = targetCount / 100; // smooth increment
+  if (count < targetCount) {
+    count += increment;
+    countElement.innerText = Math.ceil(count);
+    setTimeout(updateCount, speed);
+  } else {
+    countElement.innerText = targetCount.toLocaleString();
+  }
+};
+
+// ✅ start counting animation when page loads
+updateCount();
+
+// === COUNTER 2: Departments ===
+const targetCount2 = 10;
+const speed2 = 300;
+const countElement2 = document.getElementById("studentCount2");
+
+let count2 = 0;
+
+function updateCount2() {
+  if (count2 < targetCount2) {
+    count2++;
+    countElement2.innerText = count2;
+    setTimeout(updateCount2, speed2);
+  } else {
+    countElement2.innerText = targetCount2;
+  }
+}
+updateCount2();
+
+
+// === COUNTER 3: Presents ===
+const targetCount3 = 3500;
+const speed3 = 20;
+const countElement3 = document.getElementById("studentCount3");
+
+let count3 = 0;
+
+function updateCount3() {
+  const increment = targetCount3 / 100;
+  if (count3 < targetCount3) {
+    count3 += increment;
+    countElement3.innerText = Math.ceil(count3);
+    setTimeout(updateCount3, speed3);
+  } else {
+    countElement3.innerText = targetCount3.toLocaleString();
+  }
+}
+updateCount3();
+
+
+// === COUNTER 4: Absents ===
+const targetCount4 = 1500;
+const speed4 = 30;
+const countElement4 = document.getElementById("studentCount4");
+
+let count4 = 0;
+
+function updateCount4() {
+  const increment = targetCount4 / 100;
+  if (count4 < targetCount4) {
+    count4 += increment;
+    countElement4.innerText = Math.ceil(count4);
+    setTimeout(updateCount4, speed4);
+  } else {
+    countElement4.innerText = targetCount4.toLocaleString();
+  }
+}
+updateCount4();
+
+
 
     // menu close or open
     function closeMenu() {
