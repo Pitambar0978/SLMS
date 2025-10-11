@@ -171,8 +171,6 @@
       transition: 0.3s;
     }
    
-     
-  
 .button{
   display: flex;
   justify-content: center;
@@ -240,8 +238,9 @@
     flex-direction: row; 
     gap: 20px; 
     align-items: center;
-     width: 100%; 
-     margin-left: 50px;
+    width: 100%; 
+    padding-left: 20px;
+  
     }
   .inputfiled input { 
     width: 100%; 
@@ -264,9 +263,9 @@
     align-items: center; 
 }
   .btn { 
-    width: 90%;
-     font-size: 1rem;
-      padding: 12px 0; 
+     width: 90%;
+  font-size: 1rem;
+  padding: 12px 0;
     }
 }
     
@@ -297,10 +296,10 @@
     width: 100%;
  }
   .inputfiled { 
-    flex-direction:column; 
-    gap: 15px; 
-
-    width: 100%; 
+    flex-direction: column;
+     gap: 15px;
+    width: 100%;
+     margin-left: 0;
     }
   .inputfiled input { 
     width: 90%; 
@@ -312,18 +311,22 @@
      align-items: center; 
     }
   video, canvas { 
-    width: 90%; 
-    height: auto; 
+    width: 90%;
+    max-width: 350px;
+    height: auto;
 }
   .button { 
-    flex-direction: column; 
-    gap: 10px; 
-    width: 100%; 
-    align-items: center; 
+   display: flex;
+   justify-content: space-between;
+   gap: 40px;
+   flex-wrap: wrap;
+   margin-top: 20px;
+   margin-bottom: 20px;
 }
-  .btn { width: 90%;
-     font-size: 1rem;
-      padding: 12px 0; 
+  .btn { 
+    width: 90%;
+    font-size: 1rem;
+     padding: 12px 0; 
     }
 }
 
@@ -408,7 +411,7 @@
       </div>
 
         <div class="input-group">
-         <label for=" Pin ">Pin Code:</label>
+         <label for="pin">Pin Code:</label>
          <input type="number" id="pin" placeholder="Pin Code" required>
       </div>
 
@@ -424,7 +427,7 @@
      
         <div class="input-group">
          <label for=" Country">Country:</label>
-         <input type="text" id="State" placeholder="Country" required>
+         <input type="text" id="Country" placeholder="Country" required>
       </div>
 
       <div class="input-group">
@@ -434,7 +437,7 @@
 
      <div class="input-group">
          <label for="password"> Confirm Password:</label>
-         <input type="password" id=" confirm_password" placeholder="Confirm Password" required>
+         <input type="password" id="confirm_password" placeholder="Confirm Password" required>
      </div>
 
       <div class="camera">
@@ -448,17 +451,17 @@
   <div class="inputfiled">
     <div class="input-group">
          <label for="photo"><!--Students Photo:--> </label>
-         <input type="file" id="photo" nmae="photo" required>
+         <input type="file" id="photo" name="photo" required>
      </div>
 
      <div class="input-group">
          <label for="sign"><!--Students Signature:--> </label>
-         <input type="file" id="sign" nmae="sign" required>
+         <input type="file" id="sign" name="sign" required>
      </div>
 
          <div class="input-group">
          <label for="admission"><!--Admission Slip:--> </label>
-         <input type="file" id="admission" nmae="admission" required>
+         <input type="file" id="admission" name="admission" required>
      </div>
   </div>
   </div>
