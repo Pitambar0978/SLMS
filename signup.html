@@ -209,6 +209,12 @@
     /* responive*/
     @media(max-width:1200px){
 
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
 
   #para { 
     margin: 20px 0;
@@ -254,10 +260,14 @@
     height: auto; 
 }
   .button { 
-    flex-direction: row; 
-    gap: 300px;
-     width: 50%; 
-    align-items: center; 
+   display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 40px;
+  margin-top: 20px;
+  margin-bottom: 20px;
 }
   .btn { 
   width: 90%;
