@@ -131,7 +131,7 @@
       color: rgb(30, 30, 30);
     }
 
-    button {
+    .button {
       width: 70%;
       height: 40px;
       border-radius: 33px;
@@ -145,7 +145,7 @@
       margin-top: 45px;
     }
 
-    button:hover, #signup:hover{
+    .button:hover, #signup:hover, .buttons:hover{
       font-weight: bolder;
       background-color: green;
       transform: translateY(-5px);
@@ -173,10 +173,24 @@
       color: blue;
   }
    
-
     .links a:hover {
       text-decoration: underline;
       font-weight: bold;
+    }
+
+      .buttons {
+      width: 10%;
+      height: 40px;
+      border-radius: 33px;
+      box-shadow: 3px 2px 6px orange;
+      background-color: rgb(236, 95, 44);
+      font-size: 1rem;
+      font-family: cursive;
+      cursor: pointer;
+      border: none;
+      transition: background 0.3s ease;
+      margin-top: 45px;
+      margin-left: 70px;
     }
 
     footer {
@@ -186,6 +200,7 @@
       padding: 10px;
       font-size: 0.9rem;
       border-radius: 10px;
+      margin-top: 100px;
     }
  
 
@@ -193,12 +208,12 @@
 @media (max-width: 480px) {
   .container {
     padding: 20px;
-    width: 90%; /* Make container responsive */
+    width: 90%; 
   }
 
   #para {
     margin: 20px 0;
-    text-align: center; /* Center paragraph text */
+    text-align: center; 
   }
 
   nav {
@@ -219,12 +234,12 @@
 
   .main input {
     font-size: 0.9rem;
-    width: 100%; /* Full width input */
+    width: 100%; 
     box-sizing: border-box;
   }
 
   button {
-    width: 100%; /* Full width button */
+    width: 100%; 
     font-size: 1rem;
   }
 
@@ -242,6 +257,10 @@
   .options {
     flex-direction: row;
     gap: 10px;
+  }
+  .buttons{
+    width: 20%;
+    margin-left: 0px;
   }
 
   footer {
@@ -270,7 +289,7 @@
            <div class="main">
            <input type="text" id="input" placeholder="Enrollment No. / Mobile No." required>
           <input type="password" id="password" placeholder="Password" required>
-           <button> Login</button>
+           <button class="button"> Login</button>
            </div>
            <a  id="signup" href="signup.html">Register Now</a>
        
@@ -280,17 +299,20 @@
     </div>
   </div>
 
+  <div class="back">
+    <button class="buttons" onclick="back()">← Back </button>
+  </div>
   <footer>
     <p>&copy; 2025 Student Leave Management System. All rights reserved.</p>
   </footer>
 
   <!-- JAVA SCRIPT -->
   <script>
-    let selectedUserType = "students"; // default selected user type
+    let selectedUserType = "students"; 
 
 // for changing placeholder
 function changeplaceholder(value, element){
-    selectedUserType = value; // store selected user type
+    selectedUserType = value; 
     let change = document.getElementById("input");
 
     if(value === "admin"){
@@ -347,6 +369,11 @@ document.querySelector("button").addEventListener("click", function() {
         alert("Invalid ID or Password!");
     }
 });
+function back(){
+   alert('Redirecting to Home Page...');
+    window.location.href = 'index.html'; 
+}
+
 
   </script>
 </body>
