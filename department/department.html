@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Pannel</title>
+   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:monospace;
+}
+    /* Popup Overlay */
+    .popup-overlay {
+      position:fixed; 
+      top:0;
+      left:0; 
+      width:100%;
+      height:100%;
+      background: rgba(0,0,0,0.6);
+      display:none; justify-content:center; align-items:center; z-index:1000;
+      backdrop-filter: blur(2px);
+    }
+
+    /* Popup Box with new gradient background */
+    .popup {
+      background: linear-gradient(145deg, rgba(30,0,60,0.85), rgba(50,0,100,0.85));
+      backdrop-filter: blur(25px);
+      border-radius:25px;
+      padding:50px 40px;
+      text-align:center; 
+      width:420px;
+      color:#fff;
+      box-shadow: 0 0 30px rgba(255,221,87,0.5);
+      border: 3px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+      animation: popupIn 0.5s ease forwards;
+      margin-left: 250px;
+    }
+
+    /* Glowing gradient border */
+    .popup::before {
+      content: '';
+      position: absolute;
+      top:-3px; left:-3px; right:-3px; bottom:-3px;
+      background: linear-gradient(45deg, #ffdd57, #00ffe3, #ffdd57);
+      border-radius: 28px;
+      z-index:-1;
+      filter: blur(15px);
+      opacity: 0.7;
+    }
+
+    @keyframes popupIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .popup h2 {
+       color:black;
+        margin-bottom:10px; 
+        font-size:2rem; 
+        text-shadow: 0 0 10px #111111;
+        font-weight: bolder;
+      }
+    .popup p { 
+      font-size:16px;
+      color:#e0e0e0; 
+      margin-bottom:15px;
+      margin-left: 45px;
+      font-weight: bolder;
+      }
+
+    /* Center chart inside popup */
+    .popup canvas {
+      display: block;
+      margin: 20px auto;
+      width: 150px !important;
+      height: 150px !important;
+      filter: drop-shadow(0 0 15px #2774e0);
+    }
+
+    .popup button {
+      margin-top:20px; 
+      background:#ffdd57;
+      color:#1e3c72; 
+      border:none;
+      padding:10px 25px;
+     border-radius:12px; 
+     font-weight:bold; 
+     cursor:pointer; 
+     transition:0.3s;
+     box-shadow: 0 0 10px rgba(255,221,87,0.6);
+    }
+    .popup button:hover { 
+        background:#ffd633; 
+        transform:scale(1.05); 
+        box-shadow: 0 0 20px rgba(255,221,87,0.9);
+    }
+
+nav{
+    background-color:rgb(49, 49, 50);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    display: flex; 
+    width: 100%;  
+}
+ nav h1{
+    color:wheat;
+    font-size:2rem;
+    margin-top: 10px;
+    margin-left: 150px;
+}
+#image{
+      width: 60px;
+      height: 60px;
+      margin-left: 20px;
+}
+#logo{
+    font-size: 3rem;
+    color: white; 
+    margin-top: 5px;
+    
+}
+
+#logo::Before{
+    content: "S";
+    color: red;
+}
+#current-date{
+    margin-top: 10px;
+    margin-left: 150px;
+    font-size:1.3rem;
+    box-shadow: 0px 0px 1px rgb(79, 79, 80);
+    border: 0px solid rgb(96, 96, 97);
+    border-radius: 20px;
+    width: 15%;
+    height: 32px;
+}
+
+#sem{
+    color: rgb(219, 203, 203);
+    margin-left:220px;
+    margin-top: 10px;
+    font-size:1.3rem;
+    box-shadow: 0px 0px 1px rgb(79, 79, 80);
+    border: 0px solid rgb(96, 96, 97);
+    border-radius: 20px;
+    width: 12%;
+    height: 32px;
+}
+.photo{
+    width: 60px;
+    height: 60px;
+    font-size:3rem;
+    margin-left:16%;
+    border-radius: 50%;
+    border: 1px solid rgb(238, 212, 212);
+}
+#name{
+    font-size:22px;
+    margin-left: 20px;
+    color: white;
+}
+#idno{
+    color: rgb(219, 203, 203);
+    margin-left:00px;
+    font-size: 1.3rem;
+    box-shadow: 0px 0px 1px rgb(79, 79, 80);
+    border: 0px solid rgb(96, 96, 97);
+    border-radius: 20px;
+    width: 65%;
+    height: 32px;
+    text-align: center;
+}
+/* main */
+.main{
+        display: flex;
+}
+/* menu*/
+.menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    background-color: #2d3436;
+    width: 19%;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            background: rgb(100, 100, 100);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: red;
+            color: white;
+        }
+
+        /* Hide menu when closed */
+        .menu.hidden {
+            transform: translateX(-100%);
+        }
+
+        /* Add a small toggle button (hamburger) to open menu */
+        .menu-toggle {
+            font-size: 30px;
+            color: white;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+  .btn {
+    text-decoration: none;
+    color:white;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+     background-color:transparent;
+    border: 2px solid #515d60;
+    box-shadow: 5px 5px 10px #686b6c;
+    border-radius: 50px;
+    width: 90%;
+    height: 45px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    background-color: rgb(6, 196, 196);
+    box-shadow: 5px 5px 10px rgb(67, 39, 39);
+    transform: translateY(-5px);
+    font-weight: bold;
+}
+/* container */
+.container{
+ width: 70%;
+ padding: 10px;
+ background-color: transparent;
+ border: 2px solid rgb(215, 215, 216);
+ box-shadow: 5px 5px 10px rgb(229, 232, 234);
+ border-radius: 50px;
+ margin-left: 100px;
+ height: 100vh;
+ margin-top: 23px;
+ margin-bottom: 20px;
+ 
+}
+/* welcome */
+.welcome{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;  
+    margin-top: 2%;
+    margin-left: 20%;
+}
+.welcome h2{
+    font-size:3rem;
+    margin-left: 210px;
+}
+.welcome big{
+    color: rgb(119, 119, 87);
+     margin-left: 100px;
+}
+
+/* dashboard */
+.dashboard1, .dashboard2{
+    display: flex;
+    justify-content: space-around;
+    margin-top:100px;
+    gap: 30px;
+    width: 50%;
+    margin-left: 300px;
+    text-align: center;
+}
+.dash{
+background-color: transparent;
+border-radius: 20px;
+border: 2px solid rgb(132, 129, 129);
+box-shadow: 5px 5px 10px rgb(132, 129, 129);
+width: 50%;
+height: 150px;
+}
+.dash p{
+    font-size: 1.5rem;
+    font-family: cursive;
+}
+.dash:hover{
+    transform: translateY(-20px);
+    background-color: rgb(177, 186, 183);
+}
+h2{
+    font-size: 1.8rem;
+  
+}
+
+  .counter {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #1b1c1c;
+      text-shadow: 0 0 15px #484a49;
+    }
+#dash1{
+    font-size: 50px;
+    font-weight: bolder;
+}
+  footer  {
+            background: #2d3436;
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            font-size: 1.4rem;
+            
+        }
+
+           /* Mobile Responsiveness */
+              @media(max-width:1200px){
+            
+    nav h1 {
+        font-size: 2.2rem;
+        margin-left: 50px;
+        margin-top: 0px; 
+        flex-direction: row;
+    }
+     .menu-toggle{
+        font-size: 2rem;
+     }
+    #image{
+        width:50px;
+        height: 50px;
+    }
+    #logo{
+        font-size: 2.2rem;
+    }
+    #current-date{
+        margin-left: 50px;
+        width: 25%;
+        font-size: 1.5rem;
+        border-radius: 10px;
+        height: 45px;
+    }
+      #idno {
+        margin-left: 50px;
+        width: 25%;
+        font-size: 1.5rem;
+        border-radius: 10px;
+        height: 30px;
+    }
+    .photo {
+        width: 40px;
+        height: 40px;
+        margin-top: 10px;
+        font-size: 2rem;
+    }
+
+    #name {
+        font-size: 16px;
+        margin-left: 10px;
+    }
+
+    .menu {
+        width: 40%;
+        gap: 50px;
+    }
+
+    .btn {
+        font-size: 1.5rem;
+        width: 95%;
+        height: 40px;
+    }
+   .close-btn{
+    font-size: 2.5rem;
+    width: 10px;
+    height: 10px;
+   
+   }
+    .container {
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 700px;
+        height: auto;
+        margin-top: 15px;
+        padding: 10px;
+        border-radius: 25px;
+    }
+
+    .welcome h2 {
+        font-size: 2.5rem;
+        margin-left: 0;
+        text-align: center;
+    }
+
+    .welcome big {
+        font-size: 1.5rem;
+        margin-left: 0;
+        display: block;
+        text-align: center;
+    }
+
+    .dashboard1, .dashboard2{
+        margin-left: 100px;
+        margin-top: 200px;
+        flex-direction: column;
+        gap: 50px;
+    }
+
+    .dash{
+        width: 500px;
+        height: 220px;
+        margin-left: 25px;
+        
+    }
+    .dash h2{
+        font-size: 3rem;
+    }
+    .dash p{
+        font-size: 2.5rem;
+    }
+    #dash1{
+        font-size: 4rem;
+        margin-top: 10px;
+    }
+    footer {
+        font-size: 1.5rem;
+        padding: 10px;
+    }
+}
+
+ 
+@media (max-width: 768px) {
+  .popup {
+    width: 90%;
+    padding: 30px 20px;
+    margin-left: 0px;
+  }
+    
+  nav h1 {
+        font-size: .8rem;
+        margin-left: 10px;
+        margin-top: 0px; 
+        flex-direction: row;
+    }
+   
+     .menu-toggle{
+        font-size: 1.2rem;
+     }
+    #image{
+        width:30px;
+        height: 30px;
+    }
+    #logo{
+        font-size: 1rem;
+    }
+   #current-date{
+        margin-left: 5px;
+        margin-top: 0px;
+        width: 100%;
+        font-size: .6rem;
+        border-radius: 10px;
+        height: 25px;
+    }
+      #idno {
+        margin-left: 10px;
+        width: 40%;
+        font-size: .6rem;
+        border-radius: 10px;
+        height: 12px;
+    }
+      #sem{
+        margin-left: 10px;
+        margin-top: 0px;
+        width: 60%;
+        font-size: .6rem;
+        border-radius: 10px;
+        height: 20px;
+}
+    .photo {
+        width: 40px;
+        height: 40px;
+        margin-top: 10px;
+        font-size: 2rem;
+
+    }
+
+    #name {
+        font-size: 16px;
+        margin-left: 10px;
+    }
+
+    .menu {
+        width: 60%;
+        gap: 20px;
+    }
+
+    .btn {
+        font-size: 1rem;
+        width: 95%;
+        height: 40px;
+    }
+   .close-btn{
+    font-size: 1.5rem;
+    width: 10px;
+    height: 10px;
+   
+   }
+    .container {
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 200px;
+        height: auto;
+        margin-top: 15px;
+        padding: 10px;
+        border-radius: 25px;
+    }
+
+    .welcome h2 {
+        font-size: 2rem;
+        margin-left: 0;
+        text-align: center;
+    }
+
+    .welcome big {
+        font-size: 1rem;
+        margin-left: 0;
+        display: block;
+        text-align: center;
+    }
+
+    
+    .dashboard1, .dashboard2{
+        margin-left: 0px;
+        margin-top: 20px;
+         flex-direction: column;
+    }
+
+    .dash{
+        width: 120px;
+        height: 90px;
+        margin-left: 50px;
+        
+       
+    }
+    .dash h2{
+        font-size: .8rem;
+    }
+    .dash p{
+        font-size: .8rem;
+    }
+    #dash1{
+        font-size: 2rem;
+        margin-top: 10px;
+    }
+    footer {
+        font-size: 1rem;
+        padding: 10px;
+        margin-top: auto;
+    }
+}
+    </style>
+</head>
+<body>
+      <!-- Popup -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup">
+    <h2>👋 Hello,Sita Kumari!</h2>
+    <p>Faculity Of Computer Science</p>
+    <p>Last Login: 2025-10-20</p>
+    <canvas id="progressChart"></canvas>
+    <p>Keep up the great work! 🌱</p>
+    <button onclick="closePopup()">Continue</button>
+  </div>
+</div>
+
+<nav>
+    <span class="menu-toggle" onclick="openMenu()">☰</span>
+    <img  id="image" src="https://png.pngtree.com/png-clipart/20240619/original/pngtree-an-open-book-logo-png-image_15367612.png" alt="logo">
+     <p id="logo">LMS</p>
+     <span id="current-date"></span>
+    <h1>Department Dashboard</h1>
+    <p id="sem">Batch:2023-2026</p>
+     
+</nav>
+<!-- main  -->
+<div class="main">
+    <!-- menu -->
+  <div class="menu" id="sidebar">
+      <span class="close-btn" onclick="closeMenu()">×</span>
+     <div class="photo">👥</div>
+    <p id="name">Sita Kumari</p>
+    <p id="idno"> ID No.: FY1378</p>
+    <a href="department.html" class="btn" onclick="openPopup()">🏠 Home</a>
+    <a href="leaverequest.html" class="btn" onclick="openPopup()">📊 Leave Request</a>
+    <a href="about.html" class="btn" onclick="openPopup()">🗓 About</a>
+    <a href="help.html" class="btn" onclick="openPopup()">❓Help</a>
+    <a href="login.html" class="btn"onclick="openPopup()">🔑Logout</a>
+   </div>
+
+<!-- container -->
+ <div class="container">
+           <!-- welcome  -->
+        <div class="welcome">
+            <h2>Welcome, Sita! 👋</h2>
+            <big>Manage student leave requests and oversee the system efficiently.</big>
+        </div>
+        
+           <!-- dashboard -->
+           <div class="dashboard1">
+                <div class="dash">
+                    <div  id="dash1">  🎓 </div>
+                    <div class="counter" id="studentCount1">0</div>
+                    <p>Semester</p>
+                </div>
+           
+             <div class="dash"> 
+                  <div  id="dash1"> 👨‍🎓  </div>
+                <div class="counter" id="studentCount2">0</div>
+                    <p>Total Students</p>
+            </div>
+          </div>
+          <div class="dashboard2">
+             <div class="dash">
+                  <div  id="dash1"> ✅  </div> 
+               <div class="counter" id="studentCount3">0</div>
+                    <p> Presents</p>
+             </div>
+             <div class="dash">
+                  <div  id="dash1"> 🔴</div> 
+                   <div class="counter" id="studentCount4">0</div>
+                    <p>Absent</p>
+             </div>
+          </div>
+    </div>
+  
+
+</div>
+
+
+ <footer>
+        <p>&copy; 2025 Student Leave Management System. All rights reserved.</p>
+    </footer>
+
+  <!-- JAVA SCRIPT -->
+      
+<script>
+
+
+    // date show 
+    function showDate() {
+    const dateSpan = document.getElementById("current-date");
+    const now = new Date();
+
+    // Options for formatted date
+    const options = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
+    
+    // Format: day, months date and year
+    const formattedDate = now.toLocaleDateString('en-US', options);
+
+    dateSpan.textContent = formattedDate;
+}
+   
+showDate();
+setInterval(showDate, 60000);
+
+//COUNTER 1 total students
+const targetCount = 5;
+const speed = 30; // smaller = faster
+const countElement = document.getElementById("studentCount1");
+
+let count = 0;
+
+const updateCount = () => {
+  const increment = targetCount / 100; // smooth increment
+  if (count < targetCount) {
+    count += increment;
+    countElement.innerText = Math.ceil(count);
+    setTimeout(updateCount, speed);
+  } else {
+    countElement.innerText = targetCount.toLocaleString();
+  }
+};
+
+// ✅ start counting animation when page loads
+updateCount();
+
+// === COUNTER 2: Semester ===
+const targetCount2 = 120;
+const speed2 = 10;
+const countElement2 = document.getElementById("studentCount2");
+
+let count2 = 0;
+
+function updateCount2() {
+  if (count2 < targetCount2) {
+    count2++;
+    countElement2.innerText = count2;
+    setTimeout(updateCount2, speed2);
+  } else {
+    countElement2.innerText = targetCount2;
+  }
+}
+updateCount2();
+
+
+// === COUNTER 3: Presents ===
+const targetCount3 = 72;
+const speed3 = 20;
+const countElement3 = document.getElementById("studentCount3");
+
+let count3 = 0;
+
+function updateCount3() {
+  const increment = targetCount3 / 100;
+  if (count3 < targetCount3) {
+    count3 += increment;
+    countElement3.innerText = Math.ceil(count3);
+    setTimeout(updateCount3, speed3);
+  } else {
+    countElement3.innerText = targetCount3.toLocaleString();
+  }
+}
+updateCount3();
+
+
+// === COUNTER 4: Absents ===
+const targetCount4 = 48;
+const speed4 = 30;
+const countElement4 = document.getElementById("studentCount4");
+
+let count4 = 0;
+
+function updateCount4() {
+  const increment = targetCount4 / 100;
+  if (count4 < targetCount4) {
+    count4 += increment;
+    countElement4.innerText = Math.ceil(count4);
+    setTimeout(updateCount4, speed4);
+  } else {
+    countElement4.innerText = targetCount4.toLocaleString();
+  }
+}
+updateCount4();
+
+
+
+    // menu close or open
+    function closeMenu() {
+        document.getElementById("sidebar").classList.add("hidden");
+    }
+
+    function openMenu() {
+        document.getElementById("sidebar").classList.remove("hidden");
+    }
+
+
+//pop -up
+function openPopup() {
+  document.getElementById("popupOverlay").style.display = "flex";
+  drawChart();
+}
+
+function closePopup() {
+  document.getElementById("popupOverlay").style.display = "none";
+}
+
+// Auto popup on page load
+window.onload = openPopup;
+
+// Chart.js doughnut with single color and centered percentage
+function drawChart() {
+  const ctx = document.getElementById("progressChart").getContext("2d");
+  let percentage = 0;
+  const target = 80; // Example login percentage
+
+  const chart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Completed', 'Remaining'],
+      datasets: [{
+        data: [percentage, 100 - percentage],
+        backgroundColor: ['#ffdd57', 'rgba(255, 255, 255, 0.2)'],
+        borderWidth: 0
+      }]
+    },
+    options: {
+      cutout: '70%',
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: false }
+      },
+      animation: false
+    },
+    plugins: [{
+      id: 'centerText',
+      afterDraw: (chart) => {
+        const { ctx, width, height } = chart;
+        ctx.save();
+        ctx.font = "bold " + (height / 4) + "px Poppins";
+        ctx.fillStyle = "#ffffff";
+        ctx.textBaseline = "middle";
+        const text = percentage + "%";
+        const textX = (width - ctx.measureText(text).width) / 2;
+        const textY = height / 2;
+        ctx.fillText(text, textX, textY);
+        ctx.restore();
+      }
+    }]
+  });
+
+  // Animate percentage
+  const interval = setInterval(() => {
+    if (percentage < target) {
+      percentage++;
+      chart.data.datasets[0].data = [percentage, 100 - percentage];
+      chart.update();
+    } else {
+      clearInterval(interval);
+    }
+  }, 30);
+}
+    
+    </script>
+</body>
+</html>

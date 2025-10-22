@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Pannel</title>
+   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
       *{
     margin: 0;
@@ -11,6 +12,80 @@
     box-sizing: border-box;
     font-family:monospace;
 }
+    /* Popup Overlay */
+    .popup-overlay {
+      position:fixed; top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.6);
+      display:none; justify-content:center; align-items:center; z-index:1000;
+      backdrop-filter: blur(2px);
+    }
+
+    /* Popup Box with new gradient background */
+    .popup {
+      background: linear-gradient(145deg, rgba(30,0,60,0.85), rgba(50,0,100,0.85));
+      backdrop-filter: blur(25px);
+      border-radius:25px;
+      padding:50px 40px;
+      text-align:center; width:420px;
+      color:#fff;
+      box-shadow: 0 0 30px rgba(255,221,87,0.5);
+      border: 3px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+      animation: popupIn 0.5s ease forwards;
+    }
+
+    /* Glowing gradient border */
+    .popup::before {
+      content: '';
+      position: absolute;
+      top:-3px; left:-3px; right:-3px; bottom:-3px;
+      background: linear-gradient(45deg, #ffdd57, #00ffe3, #ffdd57);
+      border-radius: 28px;
+      z-index:-1;
+      filter: blur(15px);
+      opacity: 0.7;
+    }
+
+    @keyframes popupIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .popup h2 {
+       color:black;
+        margin-bottom:10px; 
+        font-size:1.8rem; 
+        text-shadow: 0 0 10px #111111;
+        font-weight: bolder;
+      }
+    .popup p { 
+      font-size:16px;
+       color:#e0e0e0; 
+       margin-bottom:15px;
+      font-weight: bolder;
+      }
+
+    /* Center chart inside popup */
+    .popup canvas {
+      display: block;
+      margin: 20px auto;
+      width: 250px !important;
+      height: 250px !important;
+      filter: drop-shadow(0 0 15px #ffdd57);
+    }
+
+    .popup button {
+      margin-top:20px; background:#ffdd57; color:#1e3c72; border:none;
+      padding:10px 25px; border-radius:12px; font-weight:bold; cursor:pointer; transition:0.3s;
+      box-shadow: 0 0 10px rgba(255,221,87,0.6);
+    }
+    .popup button:hover { 
+        background:#ffd633; 
+        transform:scale(1.05); 
+        box-shadow: 0 0 20px rgba(255,221,87,0.9);
+    }
+
 nav{
     background-color:rgb(49, 49, 50);
     color: white;
@@ -463,6 +538,18 @@ h2{
     </style>
 </head>
 <body>
+      <!-- Popup -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup">
+    <h2>👋 Hello,Abhay Kumar!</h2>
+    <p>Admin User</p>
+    <p>Last Login: 2025-10-20</p>
+    <canvas id="progressChart"></canvas>
+    <p>Keep up the great work! 🌱</p>
+    <button onclick="closePopup()">Continue</button>
+  </div>
+</div>
+
 <nav>
     <span class="menu-toggle" onclick="openMenu()">☰</span>
     <img  id="image" src="https://png.pngtree.com/png-clipart/20240619/original/pngtree-an-open-book-logo-png-image_15367612.png" alt="logo">
@@ -471,7 +558,6 @@ h2{
     <h1>Admin Dashboard</h1>
     <p id="idno"> ID No.: AD2078</p>
      
-   
 </nav>
 <!-- main  -->
 <div class="main">
@@ -480,11 +566,11 @@ h2{
       <span class="close-btn" onclick="closeMenu()">×</span>
      <div class="photo">👥</div>
     <p id="name">Abhay Kumar</p>
-    <a href="admin.html" class="btn">🏠 Home</a>
-    <a href="attendance.html" class="btn">📊 Attendance Records</a>
-    <a href="about.html" class="btn">🗓 About</a>
-    <a href="help.html" class="btn">❓Help</a>
-    <a href="login.html" class="btn">🔑Logout</a>
+    <a href="admin.html" class="btn" onclick="openPopup()">🏠 Home</a>
+    <a href="attendance.html" class="btn" onclick="openPopup()">📊 Attendance Records</a>
+    <a href="about.html" class="btn" onclick="openPopup()">🗓 About</a>
+    <a href="help.html" class="btn" onclick="openPopup()">❓Help</a>
+    <a href="login.html" class="btn"onclick="openPopup()">🔑Logout</a>
    </div>
 
 <!-- container -->
@@ -642,6 +728,74 @@ updateCount4();
     function openMenu() {
         document.getElementById("sidebar").classList.remove("hidden");
     }
+
+
+//pop -up
+function openPopup() {
+  document.getElementById("popupOverlay").style.display = "flex";
+  drawChart();
+}
+
+function closePopup() {
+  document.getElementById("popupOverlay").style.display = "none";
+}
+
+// Auto popup on page load
+window.onload = openPopup;
+
+// Chart.js doughnut with single color and centered percentage
+function drawChart() {
+  const ctx = document.getElementById("progressChart").getContext("2d");
+  let percentage = 0;
+  const target = 80; // Example login percentage
+
+  const chart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Completed', 'Remaining'],
+      datasets: [{
+        data: [percentage, 100 - percentage],
+        backgroundColor: ['#ffdd57', 'rgba(255, 255, 255, 0.2)'],
+        borderWidth: 0
+      }]
+    },
+    options: {
+      cutout: '70%',
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: false }
+      },
+      animation: false
+    },
+    plugins: [{
+      id: 'centerText',
+      afterDraw: (chart) => {
+        const { ctx, width, height } = chart;
+        ctx.save();
+        ctx.font = "bold " + (height / 4) + "px Poppins";
+        ctx.fillStyle = "#ffffff";
+        ctx.textBaseline = "middle";
+        const text = percentage + "%";
+        const textX = (width - ctx.measureText(text).width) / 2;
+        const textY = height / 2;
+        ctx.fillText(text, textX, textY);
+        ctx.restore();
+      }
+    }]
+  });
+
+  // Animate percentage
+  const interval = setInterval(() => {
+    if (percentage < target) {
+      percentage++;
+      chart.data.datasets[0].data = [percentage, 100 - percentage];
+      chart.update();
+    } else {
+      clearInterval(interval);
+    }
+  }, 30);
+}
+    
     </script>
 </body>
 </html>
