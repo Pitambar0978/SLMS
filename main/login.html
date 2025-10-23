@@ -353,13 +353,13 @@ document.querySelector("button").addEventListener("click", function() {
     // Simple front-end authentication (demo only)
     const credentials = {
         "admin": {id: "Admin0978", pass: "admin@123"},
-        "faculty": {id: "bhavesh@123", pass: "faculty@123"},
+        "faculty": {id: "Faculty@123", pass: "faculty@123"},
         "students": {id: "9229569437", pass: "9798"}
     };
 
     if(username === credentials[selectedUserType].id && password === credentials[selectedUserType].pass){
         if(selectedUserType === "admin"){
-            window.location.href = "admin.html";
+            window.location.href = "/admin/admin.html";
         } else if(selectedUserType === "faculty"){
             window.location.href = "/department/department.html";
         } else {
