@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply Leave</title>
+    <style>
+   *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:monospace;
+}
+nav{
+    background-color:rgb(49, 49, 50);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    display: flex; 
+    width: 100%;  
+}
+ nav h1{
+    color:wheat;
+    font-size:2rem;
+    margin-top: 10px;
+    margin-left: 200px;
+}
+#image{
+      width: 60px;
+      height: 60px;
+      margin-left: 20px;
+}
+#logo{
+    font-size: 3rem;
+    color: white; 
+    margin-top: 5px;
+}
+#logo::Before{
+    content: "S";
+    color: red;
+}
+#current-date{
+    margin-top: 10px;
+    margin-left: 100px;
+    font-size: 1.6rem;
+    box-shadow: 0px 0px 1px rgb(79, 79, 80);
+    border: 0px solid rgb(96, 96, 97);
+    border-radius: 20px;
+    width: 20%;
+    height: 38px;
+}
+#idno{
+    color: rgb(219, 203, 203);
+    margin-left: 200px;
+    margin-top: 10px;
+    font-size: 2rem;
+    box-shadow: 0px 0px 1px rgb(79, 79, 80);
+    border: 0px solid rgb(96, 96, 97);
+    border-radius: 20px;
+    width: 15%;
+    height: 38px;
+}
+.profile {
+    text-align: center;
+    color: wheat;
+ }      
+ .profile img {
+     width: 80px;
+     height: 80px;
+     border-radius: 50%;
+     border: 2px solid #f5f6fa;
+}      
+.profile h3 {
+    margin-top: 10px;
+    font-size: 1.7rem;      
+}
+/* main */
+.main{
+        display: flex;
+}
+/* menu*/
+.menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    background-color: #2d3436;
+    position: relative;
+    transition: transform 0.3s ease;
+    width: 19%;
+}   
+  .btn {
+    text-decoration: none;
+    color:white;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+     background-color:transparent;
+    border: 2px solid #515d60;
+    box-shadow: 5px 5px 10px #686b6c;
+    border-radius: 50px;
+    width: 90%;
+    height: 45px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+.btn:hover {
+    background-color: rgb(6, 196, 196);
+    box-shadow: 5px 5px 10px rgb(67, 39, 39);
+    transform: translateY(-5px);
+    font-weight: bold;
+}
+/* container */
+.container{
+ width: 70%;
+ padding: 10px;
+ background-color: transparent;
+ border: 2px solid rgb(215, 215, 216);
+ box-shadow: 5px 5px 10px rgb(229, 232, 234);
+ border-radius: 50px;
+ margin-left: 100px;
+ height: auto;
+ margin-top: 23px;
+ margin-bottom: 20px;
+ 
+}
+/* welcome */
+.welcome{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;  
+    margin-top: 2%;
+    margin-left: 20%;
+}
+.welcome h2{
+    font-size:3rem;
+    margin-left: 210px;
+}
+.welcome big{
+    color: rgb(119, 119, 87);
+     margin-left: 100px;
+}
+.content {
+    max-width: 480px;
+    width: 90%;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    animation: fadeIn 0.6s ease-in-out;
+  }
+  .content h2 {
+    text-align: center;
+    color: #2d3436;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+  .leave-form label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+    color: #2d3436;
+  }
+  .leave-form input,.leave-form select,.leave-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    border: 1px solid #dcdde1;
+    font-size: 1rem;
+    transition: 0.3s ease;
+    background: #f7f8fa;
+  }
+  .leave-form input:focus,.leave-form select:focus,.leave-form textarea:focus {
+    border-color: #0984e3;
+    background: #fff;
+    box-shadow: 0 0 8px rgba(9,132,227,0.3);
+    outline: none;
+  }
+  #other-reason-box {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  button {
+    width: 100%;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #6c5ce7, #00b894);
+    transition: 0.3s ease;
+  }
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+  }
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+  footer {
+    background: #2d3436;
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+    font-size: 1.4rem;    
+  }
+  /* ================================ RESPONSIVE =============================*/
+@media (max-width: 1200px) {
+    nav h1 {
+        font-size: 0.8rem;
+        margin-left: 10px;
+        margin-top: 0px; 
+        flex-direction: row;
+    }
+    #image{
+        width:30px;
+        height: 30px;
+    }
+    #logo{
+        font-size: 1rem;
+    }
+    #current-date{
+        margin-left: 5px;
+        width: 40%;
+        font-size: .6rem;
+        border-radius: 10px;
+        height: 20px;
+    }
+      #idno {
+        margin-left: 10px;
+        width: 40%;
+        font-size: .6rem;
+        border-radius: 10px;
+        height: 12px;
+    }
+       .profile img {
+        width: 50px;
+        height: 50px;
+    }
+    .profile h3 {
+        font-size: 1.2rem;
+    }
+    .menu {
+        width: 60%;
+        gap: 20px;
+    }
+    .btn {
+        font-size: 1rem;
+        width: 95%;
+        height: 40px;
+    }
+    .container {
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+        height: auto;
+        margin-top: 15px;
+        padding: 10px;
+        border-radius: 25px;
+    }
+    .welcome h2 {
+        font-size: 2rem;
+        margin-left: 0;
+        text-align: center;
+    }
+    .welcome big {
+        font-size: 1rem;
+        margin-left: 0;
+        display: block;
+        text-align: center;
+    }  
+    footer {
+        font-size: 1rem;
+        padding: 10px;
+    }
+}
+  </style>
+</head>
+<body>
+    <!-- navbar  -->
+<nav>
+    <img  id="image" src="https://png.pngtree.com/png-clipart/20240619/original/pngtree-an-open-book-logo-png-image_15367612.png" alt="logo">
+     <p id="logo">LMS</p>
+     <span id="current-date"></span>
+    <h1>Student Dashboard</h1>
+    <p id="idno">ID: BCA23004</p>
+</nav>
+<!-- main  -->
+<div class="main">
+    <!-- menu -->
+  <div class="menu" id="sidebar">
+       <div class="profile">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profile">
+            <h3>Raj Kishor Pradhan</h3>
+      </div>
+    <a href="student.html" class="btn" >🏠 Home</a>
+    <a href="applyleave.html" class="btn" >📝 Apply Leave</a>
+    <a href="history.html" class="btn" >📅 Leave History</a>
+    <a href="attandence.html" class="btn" >📊 Attendance</a>
+    <a href="help.html" class="btn" >❓Help</a>
+    <a href="about.html" class="btn" >🗓 About</a>
+     <a href="login.html" class="btn" > 🔑Logout</a>
+   </div>
+<!-- container -->
+ <div class="container">
+           <!-- welcome  -->
+        <div class="welcome">
+            <h2>Welcome, Raj! 👋</h2>
+            <big>Here’s what’s happening with your account today.</big>
+        </div>
+  <!-- CONTENT -->
+<div class="content">
+  <h2>Leave Application Form</h2>
+  <form action="#" method="post" class="leave-form">
+    <label for="leave-type">Leave Type</label>
+    <select id="leave-type" name="leave_type" required>
+      <option value="">-- Select Leave Type --</option>
+      <option value="sick">Sick Leave</option>
+      <option value="casual">Casual Leave</option>
+      <option value="emergency">Emergency Leave</option>
+      <option value="other">Other</option>
+    </select>
+    <!-- Hidden Custom Reason Input -->
+    <div id="other-reason-box" style="display: none;">
+      <label for="other-reason">Specify Other Reason</label>
+      <input type="text" id="other-reason" name="other_reason" placeholder="Enter your custom reason...">
+    </div>
+    <label for="start-date">Start Date</label>
+    <input type="date" id="start-date" name="start_date" required>
+    <label for="end-date">End Date</label>
+    <input type="date" id="end-date" name="end_date" required>
+    <!-- DAYS COUNT BOX -->
+    <div id="days-box" style="display: none;">
+      <label>Total Days</label>
+      <input type="text" id="total-days" readonly style="background:#dfe6e9; font-weight:600;">
+    </div>
+    <label for="reason">Reason for Leave</label>
+    <textarea id="reason" name="reason" rows="4" placeholder="Enter your reason..." required></textarea>
+    <button type="submit">Submit Leave Application</button>
+  </form>
+</div>
+</div>
+</div>
+<!-- footer -->
+ <footer>
+        <p>&copy; 2025 Student Leave Management System. All rights reserved.</p>
+  </footer>
+<script>
+// date show 
+function showDate() {
+    const dateSpan = document.getElementById("current-date");
+    const now = new Date();
+    const options = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
+    const formattedDate = now.toLocaleDateString('en-US', options);
+    dateSpan.textContent = formattedDate;
+}
+showDate();
+setInterval(showDate, 60000);
+// Show/hide custom reason input based on leave type
+const leaveType = document.getElementById("leave-type");
+const otherBox = document.getElementById("other-reason-box");
+leaveType.addEventListener("change", function () {
+    if (this.value === "other") {
+        otherBox.style.display = "block";
+    } else {
+        otherBox.style.display = "none";
+        document.getElementById("other-reason").value = "";
+    }
+});
+// Auto Day Count
+const startDate = document.getElementById("start-date");
+const endDate = document.getElementById("end-date");
+const daysBox = document.getElementById("days-box");
+const totalDays = document.getElementById("total-days");
+function calculateDays() {
+    if (startDate.value && endDate.value) {
+        const start = new Date(startDate.value);
+        const end = new Date(endDate.value);
+        if (end < start) {
+            totalDays.value = "Invalid Dates";
+            daysBox.style.display = "block";
+            return;
+        }
+        const diffTime = end - start;
+        const diffDays = diffTime / (1000 * 60 * 60 * 24) + 1;
+
+        totalDays.value = diffDays + " day(s)";
+        daysBox.style.display = "block";
+    }
+}
+// 🔥 YOU FORGOT THESE TWO LINES
+startDate.addEventListener("change", calculateDays);
+endDate.addEventListener("change", calculateDays);
+</script>
+</body>
+</html>

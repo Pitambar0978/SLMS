@@ -349,140 +349,131 @@
     </nav>
     
     <div class="options">
-      <a href="#" id="btn1" onclick="changeplaceholder('admin', this)">ADMIN</a>
-       <a href="#" id="btn2" onclick="changeplaceholder('faculty', this)">FACULTY</a>
-        <a href="#" id="btn3"onclick="changeplaceholder('students', this)">STUDENTS</a>
-    </div>
+  <a href="#" id="btn1" onclick="changeUserType('admin', this)">ADMIN</a>
+  <a href="#" id="btn2" onclick="changeUserType('faculty', this)">FACULTY</a>
+  <a href="#" id="btn3" onclick="changeUserType('students', this)">STUDENTS</a>
+</div>
 
-    <div class="main">
-   <div class="inputfiled">
-
-    <div class="input-group">
-         <label for="username">Name:</label>
-         <input type="text" id="username" placeholder=" Name" required>
-    </div>
-
-     <div class="input-group">
-         <label for="email">Email:</label>
-         <input type="email" id="email" placeholder="Enter Email" required>
-    </div>
-      
-     <div class="input-group">
-         <label for="u_name"><!--Username:--></label>
-         <input type="text" id="u_name" placeholder="Username" required>
-    </div>
-
-      <div class="input-group">
-         <label for="Enrollement_Number"><!--Enrollement Number:--></label>
-         <input type="text" id="Enrollement_Number" placeholder="Enrollement Number" required>
-       </div>
-
-        
-   </div>  
-
-    <div class="inputfiled">
-
-        <div class="input-group">
-          <label for="M_number"><!--Student Contact:--></label>
-         <input type="number" id="M_number" placeholder="Student Mobile No." required>
-      </div>
-
-     <div class="input-group">
-         <label for="fname"> Father Name:</label>
-         <input type="text" id="fname" placeholder=" Father Name" required>
-      </div>
-
-    <div class="input-group">
-         <label for="mname">Mother Name:</label>
-         <input type="text" id="mname" placeholder="Mother Name" required>
-     </div>
-
-    <div class="input-group">
-         <label for="P_mnumber"><!--Parents Contact:--></label>
-         <input type="text" id="P_mnumber" placeholder="Parents Mobile No." required>
-    </div>
-     
-    
-   </div>
-     <div class="inputfiled">
-        
-      <div class="input-group">
-         <label for="Address">Address:</label>
-         <input type="text" id="Address" name="address" placeholder=" Address" required>
-      </div>
-
-       <div class="input-group">
-         <label for=" Dist">District:</label>
-         <input type="text" id="Dist" placeholder="Dist" required>
-      </div>
-
-        <div class="input-group">
-         <label for="pin">Pin Code:</label>
-         <input type="number" id="pin" placeholder="Pin Code" required>
-      </div>
-
-       <div class="input-group">
-         <label for=" State"> State:</label>
-         <input type="text" id="State" placeholder="State" required>
-      </div>
-
- </div>
-
+<form class="main" action="signup" method="POST" enctype="multipart/form-data">
+  <!-- Hidden field for userType -->
+  <input type="hidden" name="userType" id="userType" value="students">
 
   <div class="inputfiled">
-     
-        <div class="input-group">
-         <label for=" Country">Country:</label>
-         <input type="text" id="Country" placeholder="Country" required>
-      </div>
+    <div class="input-group">
+      <label for="username">Name:</label>
+      <input type="text" id="username" name="username" placeholder="Name" required>
+    </div>
 
-      <div class="input-group">
-         <label for="password">Password:</label>
-         <input type="password" id="password" placeholder="Enter Password" required>
-      </div>
+    <div class="input-group">
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" placeholder="Enter Email" required>
+    </div>
 
-     <div class="input-group">
-         <label for="password"> Confirm Password:</label>
-         <input type="password" id="confirm_password" placeholder="Confirm Password" required>
-     </div>
+    <div class="input-group">
+      <label for="u_name">Username:</label>
+      <input type="text" id="u_name" name="u_name" placeholder="Username" required>
+    </div>
 
-      <div class="camera">
-        <video id="camera" autoplay></video><br>
-        <button  id="btns" onclick="capturePhoto()">Capture</button><br>
-        <canvas id="photos"></canvas>
-      </div>
-
+    <div class="input-group">
+      <label for="Enrollement_Number">Enrollment Number:</label>
+      <input type="text" id="Enrollement_Number" name="Enrollement_Number" placeholder="Enrollment Number" required>
+    </div>
   </div>
 
   <div class="inputfiled">
     <div class="input-group">
-         <label for="photo"><!--Students Photo:--> </label>
-         <input type="file" id="photo" name="photo" required>
-     </div>
+      <label for="M_number">Student Mobile No.:</label>
+      <input type="number" id="M_number" name="M_number" placeholder="Student Mobile No." required>
+    </div>
 
-     <div class="input-group">
-         <label for="sign"><!--Students Signature:--> </label>
-         <input type="file" id="sign" name="sign" required>
-     </div>
+    <div class="input-group">
+      <label for="fname">Father Name:</label>
+      <input type="text" id="fname" name="fname" placeholder="Father Name" required>
+    </div>
 
-         <div class="input-group">
-         <label for="admission"><!--Admission Slip:--> </label>
-         <input type="file" id="admission" name="admission" required>
-     </div>
-  </div>
-  </div>
- 
+    <div class="input-group">
+      <label for="mname">Mother Name:</label>
+      <input type="text" id="mname" name="mname" placeholder="Mother Name" required>
+    </div>
 
-     <div class="button">
-        <button id="backBtn" class="btn">← Back</button>
-        <button id="registerBtn" class="btn">Register</button>
-
-     </div>
+    <div class="input-group">
+      <label for="P_mnumber">Parents Mobile No.:</label>
+      <input type="text" id="P_mnumber" name="P_mnumber" placeholder="Parents Mobile No." required>
+    </div>
   </div>
 
-  <footer>
-    <p>&copy; 2025 Student Leave Management System. All rights reserved.</p>
-  </footer>
+  <div class="inputfiled">
+    <div class="input-group">
+      <label for="Address">Address:</label>
+      <input type="text" id="Address" name="Address" placeholder="Address" required>
+    </div>
+
+    <div class="input-group">
+      <label for="Dist">District:</label>
+      <input type="text" id="Dist" name="Dist" placeholder="District" required>
+    </div>
+
+    <div class="input-group">
+      <label for="pin">Pin Code:</label>
+      <input type="number" id="pin" name="pin" placeholder="Pin Code" required>
+    </div>
+
+    <div class="input-group">
+      <label for="State">State:</label>
+      <input type="text" id="State" name="State" placeholder="State" required>
+    </div>
+  </div>
+
+  <div class="inputfiled">
+    <div class="input-group">
+      <label for="Country">Country:</label>
+      <input type="text" id="Country" name="Country" placeholder="Country" required>
+    </div>
+
+    <div class="input-group">
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" placeholder="Enter Password" required>
+    </div>
+
+    <div class="input-group">
+      <label for="confirm_password">Confirm Password:</label>
+      <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm Password" required>
+    </div>
+
+    <div class="camera">
+      <video id="camera" autoplay></video><br>
+      <button type="button" id="btns" onclick="capturePhoto()">Capture</button><br>
+      <canvas id="photos"></canvas>
+      <input type="hidden" name="cam_photo" id="cam_photo">
+    </div>
+  </div>
+
+  <div class="inputfiled">
+    <div class="input-group">
+      <label for="photo">Student Photo:</label>
+      <input type="file" id="photo" name="photo" required>
+    </div>
+
+    <div class="input-group">
+      <label for="sign">Student Signature:</label>
+      <input type="file" id="sign" name="sign" required>
+    </div>
+
+    <div class="input-group">
+      <label for="admission">Admission Slip:</label>
+      <input type="file" id="admission" name="admission" required>
+    </div>
+  </div>
+
+  <div class="button">
+    <button type="button" id="backBtn" class="btn">← Back</button>
+    <button type="submit" id="registerBtn" class="btn">Register</button>
+  </div>
+</form>
+
+<footer>
+  <p>&copy; 2025 Student Leave Management System. All rights reserved.</p>
+</footer>
 
   <!-- JAVA SCRIPT -->
   <script>
@@ -542,15 +533,15 @@ function changeplaceholder(value, element){
     // Remove active class from all buttons
     document.querySelectorAll('.options a').forEach(btn => {
         btn.classList.remove('active-btn');
-        btn.style.backgroundColor = "transparent"; 
+        btn.style.backgroundColor ="transparent"; 
         btn.style.color="black";
     });
 
     // Add active class to clicked button
     element.classList.add('active-btn');
-    element.style.backgroundColor = "#adfff3"; 
+    element.style.backgroundColor ="#adfff3"; 
     element.style.color = "black"; 
-    element.style.fontWeight = "bolder";          
+    element.style.fontWeight ="bolder";          
 }
 
 // Default: students selected
@@ -604,7 +595,9 @@ cameraBtn.addEventListener('click', async () => {
         canvas.style.display = "block"; // show captured photo
         stopCamera(); // stop live camera
         photoCaptured = true;
+        document.getElementById("cam_photo").value = canvas.toDataURL("image/png"); // FIX HERE
         cameraBtn.innerText = "✅ Photo Captured";
+
     } else if (photoCaptured) {
         // Optional: reset for re-capture
         photoCaptured = false;
@@ -623,8 +616,6 @@ function stopCamera() {
         cameraActive = false;
     }
 }
-
-
 // Back button click
 document.getElementById('backBtn').addEventListener('click', function() {
     window.location.href = "login.html"; // redirect to login page
@@ -633,7 +624,7 @@ document.getElementById('backBtn').addEventListener('click', function() {
 // Register button click
 document.getElementById('registerBtn').addEventListener('click', function() {
     // Get all input fields
-    const inputs = document.querySelectorAll('.inputfiled input');
+    
     let allFilled = true;
 
     inputs.forEach(input => {
@@ -657,6 +648,11 @@ document.getElementById('registerBtn').addEventListener('click', function() {
     alert("Registration successful!");
     window.location.href = "index.html"; // change to your landing page
 });
+function changeUserType(value, element) {
+    changeplaceholder(value, element);  // call main function
+    document.getElementById("userType").value = value;
+}
+
 
   </script>
 </body>

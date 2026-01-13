@@ -166,42 +166,6 @@ nav{
     position: relative;
     transition: transform 0.3s ease;
 }
-        .close-btn {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            font-size: 25px;
-            font-weight: bold;
-            cursor: pointer;
-            color: white;
-            background: rgb(100, 100, 100);
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.3s ease;
-        }
-
-        .close-btn:hover {
-            background: red;
-            color: white;
-        }
-
-        /* Hide menu when closed */
-        .menu.hidden {
-            transform: translateX(-100%);
-        }
-
-        /* Add a small toggle button (hamburger) to open menu */
-        .menu-toggle {
-            font-size: 30px;
-            color: white;
-            cursor: pointer;
-            margin-left: 10px;
-        }
-
   .btn {
     text-decoration: none;
     color:white;
@@ -551,7 +515,6 @@ h2{
 </div>
 
 <nav>
-    <span class="menu-toggle" onclick="openMenu()">☰</span>
     <img  id="image" src="https://png.pngtree.com/png-clipart/20240619/original/pngtree-an-open-book-logo-png-image_15367612.png" alt="logo">
      <p id="logo">LMS</p>
      <span id="current-date"></span>
@@ -562,15 +525,14 @@ h2{
 <!-- main  -->
 <div class="main">
     <!-- menu -->
-  <div class="menu" id="sidebar">
-      <span class="close-btn" onclick="closeMenu()">×</span>
+  <div class="menu" id">
      <div class="photo">👥</div>
     <p id="name">Abhay Kumar</p>
     <a href="admin.html" class="btn" onclick="openPopup()">🏠 Home</a>
     <a href="attendance.html" class="btn" onclick="openPopup()">📊 Attendance Records</a>
     <a href="about.html" class="btn" onclick="openPopup()">🗓 About</a>
     <a href="help.html" class="btn" onclick="openPopup()">❓Help</a>
-    <a href="/main/login.html" class="btn"onclick="openPopup()">🔑Logout</a>
+    <a href="login.html" class="btn"onclick="openPopup()">🔑Logout</a>
    </div>
 
 <!-- container -->
@@ -620,8 +582,6 @@ h2{
   <!-- JAVA SCRIPT -->
       
 <script>
-
-
     // date show 
     function showDate() {
     const dateSpan = document.getElementById("current-date");
@@ -717,19 +677,6 @@ function updateCount4() {
   }
 }
 updateCount4();
-
-
-
-    // menu close or open
-    function closeMenu() {
-        document.getElementById("sidebar").classList.add("hidden");
-    }
-
-    function openMenu() {
-        document.getElementById("sidebar").classList.remove("hidden");
-    }
-
-
 //pop -up
 function openPopup() {
   document.getElementById("popupOverlay").style.display = "flex";

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave History</title>
+    <style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:monospace;
+}
+nav{
+    background-color:rgb(49, 49, 50);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    display: flex; 
+    width: 100%;  
+}
+ nav h1{
+    color:wheat;
+    font-size:2rem;
+    margin-top: 10px;
+    margin-left: 200px;
+}
+#image{
+      width: 60px;
+      height: 60px;
+      margin-left: 20px;
+}
+#logo{
+    font-size: 3rem;
+    color: white; 
+    margin-top: 5px;  
+}
+#logo::Before{
+    content: "S";
+    color: red;
+}
+#current-date{
+    margin-top: 10px;
+    margin-left: 100px;
+    font-size: 1.6rem;
+    box-shadow: 0px 0px 1px rgb(79, 79, 80);
+    border: 0px solid rgb(96, 96, 97);
+    border-radius: 20px;
+    width: 20%;
+    height: 38px;
+}
+#idno{
+    color: rgb(219, 203, 203);
+    margin-left: 200px;
+    margin-top: 10px;
+    font-size: 2rem;
+    box-shadow: 0px 0px 1px rgb(79, 79, 80);
+    border: 0px solid rgb(96, 96, 97);
+    border-radius: 20px;
+    width: 15%;
+    height: 38px;
+}
+.profile {
+    text-align: center;
+    color: wheat;
+ }      
+ .profile img {
+     width: 80px;
+     height: 80px;
+     border-radius: 50%;
+     border: 2px solid #f5f6fa;
+}       
+.profile h3 {
+    margin-top: 10px;
+    font-size: 1.7rem;      
+}
+/* main */
+.main{
+        display: flex;
+}
+/* menu*/
+.menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    background-color: #2d3436;
+    position: relative;
+    transition: transform 0.3s ease;
+    width: 19%;
+}      
+  .btn {
+    text-decoration: none;
+    color:white;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+     background-color:transparent;
+    border: 2px solid #515d60;
+    box-shadow: 5px 5px 10px #686b6c;
+    border-radius: 50px;
+    width: 90%;
+    height: 45px;
+    text-align: center;
+    transition: 0.3s ease;
+  }
+.btn:hover {
+    background-color: rgb(6, 196, 196);
+    box-shadow: 5px 5px 10px rgb(67, 39, 39);
+    transform: translateY(-5px);
+    font-weight: bold;
+}
+/* container */
+.container{
+ width: 70%;
+ padding: 10px;
+ background-color: transparent;
+ border: 2px solid rgb(215, 215, 216);
+ box-shadow: 5px 5px 10px rgb(229, 232, 234);
+ border-radius: 50px;
+ margin-left: 100px;
+ height: auto;
+ margin-top: 23px;
+ margin-bottom: 20px;
+}
+/* welcome */
+.welcome{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;  
+    margin-top: 2%;
+    margin-left: 20%;
+}
+.welcome h2{
+    font-size:3rem;
+    margin-left: 210px;
+}
+.welcome big{
+    color: rgb(119, 119, 87);
+     margin-left: 100px;
+}
+.leave-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.leave-table th {
+  background: #273c75;
+  color: white;
+  padding: 12px;
+  text-align: left;
+  font-size: 15px;
+}
+.leave-table td {
+  padding: 10px 12px;
+  font-size: 14px;
+  border-bottom: 1px solid #eee;
+}
+.leave-table tr:hover {
+  background: #f1f3f8;
+  transition: 0.25s;
+}
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #fff;
+  font-weight: bold;
+}
+.status.approved { background: #2ecc71; }
+.status.rejected { background: #e74c3c; }
+.status.pending  { background: #f1c40f; color: #000; }
+.remarks {
+  font-style: italic;
+  color: #555;
+}
+  footer {
+    background: #2d3436;
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+    font-size: 1.4rem;    
+  }
+  /* ================================ RESPONSIVE =============================*/
+@media (max-width: 1200px) {
+      nav h1 {
+        font-size: .8rem;
+        margin-left: 10px;
+        margin-top: 0px; 
+        flex-direction: row;
+    }
+  #image{
+        width:50px;
+        height: 50px;
+    }
+    #logo{
+        font-size: 2.2rem;
+    }
+   #current-date{
+        margin-left: 50px;
+        width: 25%;
+        font-size: 1.5rem;
+        border-radius: 10px;
+        height: 45px;
+    }
+      #idno {
+        margin-left: 50px;
+        width: 25%;
+        font-size: 1.5rem;
+        border-radius: 10px;
+        height: 30px;
+    }
+    .profile img {
+        width: 60px;
+        height: 60px;
+    }
+    .profile h3 {
+        font-size: 1.4rem;
+    }
+    .menu {
+        width: 40%;
+        gap: 50px;
+    }
+    .btn {
+        font-size: 1.5rem;
+        width: 95%;
+        height: 40px;
+    }
+    .container {
+        width: 90%;
+        margin-left: 0;
+        margin-top: 15px;
+        border-radius: 20px;
+    }
+    .welcome h2 {
+        font-size: 2.5rem;
+        margin-left: 0;
+        text-align: center;
+    }
+    .welcome big {
+        font-size: 1.2rem;
+        margin-left: 0;
+        display: block;
+        text-align: center;
+    }
+.leave-table th, .leave-table td {
+        font-size: 13px;      
+        padding: 10px 8px;    
+    }
+    .status {
+        font-size: 12px;
+        padding: 5px 10px;
+    }
+    .leave-table {
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    footer {
+        font-size: 1.2rem;
+        padding: 12px;
+    }
+}
+@media (max-width: 768px) {
+    nav h1 {
+        font-size: .8rem;
+        margin-left: 10px;
+        margin-top: 0px; 
+        flex-direction: row;
+    }
+   #image{
+        width:30px;
+        height: 30px;
+    }
+    #logo{
+        font-size: 1rem;
+    }
+      #current-date{
+        margin-left: 5px;
+        width: 40%;
+        font-size: .6rem;
+        border-radius: 10px;
+        height: 20px;
+    }
+      #idno {
+        margin-left: 10px;
+        width: 40%;
+        font-size: .6rem;
+        border-radius: 10px;
+        height: 12px;
+    }
+    .profile img {
+        width: 50px;
+        height: 50px;
+    }
+    .profile h3 {
+        font-size: 1.2rem;
+    }
+  .menu {
+        width: 60%;
+        gap: 20px;
+    }
+    .btn {
+        font-size: 1rem;
+        width: 95%;
+        height: 40px;
+    }
+    .container {
+        width: 62%;
+        margin-left: 0px;
+        margin-right: 0px;
+        margin-top: 10px;
+        padding: 6px;
+        border-radius: 20px;
+    }
+    .welcome h2 {
+        font-size: 2rem;
+    }
+    .welcome big {
+        font-size: 1rem;
+    }
+        .leave-table {
+        font-size: 12px;
+        overflow-x: auto;      
+        display: block;        
+    }
+    .leave-table th, .leave-table td {
+        font-size: 11px;     
+        padding: 6px 8px;     
+        white-space: nowrap;  
+    }
+    .status {
+        font-size: 11px;
+        padding: 4px 8px;
+    }
+    .leave-table tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+    footer {
+        font-size: 1rem;
+        padding: 10px;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- navbar  -->
+<nav>
+    <img  id="image" src="https://png.pngtree.com/png-clipart/20240619/original/pngtree-an-open-book-logo-png-image_15367612.png" alt="logo">
+     <p id="logo">LMS</p>
+     <span id="current-date"></span>
+    <h1>Student Dashboard</h1>
+    <p id="idno">ID: BCA23004</p>
+</nav>
+<!-- main  -->
+<div class="main">
+    <!-- menu -->
+  <div class="menu" id="sidebar">
+       <div class="profile">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profile">
+            <h3>Raj Kishor Pradhan</h3>
+      </div>
+    <a href="student.html" class="btn" >🏠 Home</a>
+    <a href="applyleave.html" class="btn" >📝 Apply Leave</a>
+    <a href="history.html" class="btn" >📅 Leave History</a>
+    <a href="attandence.html" class="btn" >📊 Attendance</a>
+    <a href="help" class="btn" >❓Help</a>
+    <a href="about.html" class="btn" >🗓 About</a>
+     <a href="login.html" class="btn" > 🔑Logout</a>
+   </div>
+<!-- container -->
+ <div class="container">
+           <!-- welcome  -->
+        <div class="welcome">
+            <h2>Welcome, Raj! 👋</h2>
+            <big>Here’s what’s happening with your account today.</big>
+        </div>
+        <!-- CONTENT -->
+<div class="content">
+  <h2>Leave History</h2>
+  <table class="leave-table">
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>Leave Type</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Total Days</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Teacher Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Medical</td>
+        <td class="from-date">2025-09-25</td>
+        <td class="to-date">2025-09-27</td>
+        <td class="total-days"></td>
+        <td>Fever and rest</td>
+        <td><span class="status approved">Approved</span></td>
+        <td class="remarks">No issues</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Personal</td>
+        <td class="from-date">2025-08-10</td>
+        <td class="to-date">2025-08-11</td>
+        <td class="total-days"></td>
+        <td>Family function</td>
+        <td><span class="status rejected">Rejected</span></td>
+        <td class="remarks">Insufficient leave balance</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Official</td>
+        <td class="from-date">2025-07-01</td>
+        <td class="to-date">2025-07-02</td>
+        <td class="total-days"></td>
+        <td>Workshop participation</td>
+        <td><span class="status approved">Approved</span></td>
+        <td class="remarks">Allowed for training</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Medical</td>
+        <td class="from-date">2025-06-12</td>
+        <td class="to-date">2025-06-13</td>
+        <td class="total-days"></td>
+        <td>Doctor appointment</td>
+        <td><span class="status pending">Pending</span></td>
+        <td class="remarks">Under review</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+   </div>
+ </div>
+</div>
+ <footer>
+        <p>&copy; 2025 Student Leave Management System. All rights reserved.</p>
+    </footer>
+    <script>
+   // date show 
+    function showDate() {
+    const dateSpan = document.getElementById("current-date");
+    const now = new Date();
+    // Options for formatted date
+    const options = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
+    // Format: Monday, September 28, 2025
+    const formattedDate = now.toLocaleDateString('en-US', options);
+    dateSpan.textContent = formattedDate;
+ }
+// Call once on page load
+showDate();
+// Optional: Update every minute
+setInterval(showDate, 60000);
+// Calculate total days for each leave 
+function calculateTotalDays() {
+    const rows = document.querySelectorAll(".leave-table tbody tr");
+    rows.forEach(row => {
+        const fromDateStr = row.querySelector(".from-date").textContent;
+        const toDateStr = row.querySelector(".to-date").textContent;
+        const totalDaysCell = row.querySelector(".total-days");
+        // Convert strings to Date objects
+        const fromDate = new Date(fromDateStr);
+        const toDate = new Date(toDateStr);
+        // Calculate difference in milliseconds
+        const diffTime = toDate - fromDate;
+        // Convert milliseconds to days (+1 to include both start and end dates)
+        const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
+        // Update the table cell
+        totalDaysCell.textContent = diffDays;
+    });
+}
+// Call the function on page load
+calculateTotalDays();
+ </script>
+</body>
+</html>

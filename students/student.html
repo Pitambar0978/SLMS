@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal</title>
+       <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+ *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:monospace;
+ }
+  /* Popup Overlay */
+.popup-overlay {
+      position:fixed; top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.6);
+      display:none; justify-content:center; align-items:center; z-index:1000;
+      backdrop-filter: blur(2px);
+}
+    /* Popup Box with new gradient background */
+.popup {
+      background: linear-gradient(145deg, rgba(30,0,60,0.85), rgba(50,0,100,0.85));
+      backdrop-filter: blur(25px);
+      border-radius:25px;
+      padding:50px 40px;
+      text-align:center; width:420px;
+      color:#fff;
+      box-shadow: 0 0 30px rgba(255,221,87,0.5);
+      border: 3px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+      animation: popupIn 0.5s ease forwards;
+ }
+/* Glowing gradient border */
+.popup::before {
+      content: '';
+      position: absolute;
+      top:-3px; left:-3px; right:-3px; bottom:-3px;
+      background: linear-gradient(45deg, #ffdd57, #00ffe3, #ffdd57);
+      border-radius: 28px;
+      z-index:-1;
+      filter: blur(15px);
+      opacity: 0.7;
+}
+    @keyframes popupIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .popup h2 {
+       color:black;
+        margin-bottom:10px; 
+        font-size:1.8rem; 
+        text-shadow: 0 0 10px #111111;
+        font-weight: bolder;
+      }
+    .popup p { 
+      font-size:16px;
+       color:#e0e0e0; 
+       margin-bottom:15px;
+      font-weight: bolder;
+      }
+    /* Center chart inside popup */
+    .popup canvas {
+      display: block;
+      margin: 20px auto;
+      width: 250px !important;
+      height: 250px !important;
+      filter: drop-shadow(0 0 15px #ffdd57);
+    }
+    .popup button {
+      margin-top:20px; background:#ffdd57; color:#1e3c72; border:none;
+      padding:10px 25px; border-radius:12px; font-weight:bold; cursor:pointer; transition:0.3s;
+      box-shadow: 0 0 10px rgba(255,221,87,0.6);
+    }
+    .popup button:hover { 
+        background:#ffd633; 
+        transform:scale(1.05); 
+        box-shadow: 0 0 20px rgba(255,221,87,0.9);
+    }
+ nav{
+    background-color:rgb(49, 49, 50);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    display: flex; 
+    width: 100%;  
+}
+ nav h1{
+    color:wheat;
+    font-size:2rem;
+    margin-top: 10px;
+    margin-left: 200px;
+}
+#image{
+      width: 60px;
+      height: 60px;
+      margin-left: 20px;
+}
+#logo{
+    font-size: 3rem;
+    color: white; 
+    margin-top: 5px;
+}
+#logo::Before{
+    content: "S";
+    color: red;
+}
+#current-date{
+    margin-top: 10px;
+    margin-left: 100px;
+    font-size: 1.6rem;
+    box-shadow: 0px 0px 1px rgb(79, 79, 80);
+    border: 0px solid rgb(96, 96, 97);
+    border-radius: 20px;
+    width: 20%;
+    height: 38px;
+}
+#idno{
+    color: rgb(219, 203, 203);
+    margin-left: 200px;
+    margin-top: 10px;
+    font-size: 2rem;
+    box-shadow: 0px 0px 1px rgb(79, 79, 80);
+    border: 0px solid rgb(96, 96, 97);
+    border-radius: 20px;
+    width: 15%;
+    height: 38px;
+}
+.profile {
+    text-align: center;
+    color: wheat;
+ }      
+ .profile img {
+     width: 80px;
+     height: 80px;
+     border-radius: 50%;
+     border: 2px solid #f5f6fa;
+}       
+.profile h3 {
+    margin-top: 10px;
+    font-size: 1.7rem;      
+}
+/* main */
+.main{
+        display: flex;
+}
+/* menu*/
+.menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    background-color: #2d3436;
+    position: relative;
+    transition: transform 0.3s ease;
+    width: 19%;
+}   
+  .btn {
+    text-decoration: none;
+    color:white;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+     background-color:transparent;
+    border: 2px solid #515d60;
+    box-shadow: 5px 5px 10px #686b6c;
+    border-radius: 50px;
+    width: 90%;
+    height: 45px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+.btn:hover {
+    background-color: rgb(6, 196, 196);
+    box-shadow: 5px 5px 10px rgb(67, 39, 39);
+    transform: translateY(-5px);
+    font-weight: bold;
+}
+/* container */
+.container{
+ width: 70%;
+ padding: 10px;
+ background-color: transparent;
+ border: 2px solid rgb(215, 215, 216);
+ box-shadow: 5px 5px 10px rgb(229, 232, 234);
+ border-radius: 50px;
+ margin-left: 100px;
+ height: auto;
+ margin-top: 23px;
+ margin-bottom: 20px;
+ 
+}
+/* welcome */
+.welcome{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;  
+    margin-top: 2%;
+    margin-left: 20%;
+}
+.welcome h2{
+    font-size:3rem;
+    margin-left: 210px;
+}
+.welcome big{
+    color: rgb(119, 119, 87);
+     margin-left: 100px;
+}
+/* dashboard */
+.dashboard1, .dashboard2{
+    display: flex;
+    justify-content: space-around;
+    margin-top:100px;
+    gap: 30px;
+    width: 50%;
+    margin-left: 300px;
+    text-align: center;
+}
+.dash{
+background-color: transparent;
+border-radius: 20px;
+border: 2px solid rgb(132, 129, 129);
+box-shadow: 5px 5px 10px rgb(132, 129, 129);
+width: 50%;
+height: 150px;
+}
+.dash p{
+    font-size: 1.5rem;
+    font-family: cursive;
+    font-weight: bold;
+}
+.dash:hover{
+    transform: translateY(-20px);
+    background-color: rgb(177, 186, 183);
+}
+h2{
+    font-size: 1.8rem;
+  
+}
+#dash1{
+    font-size: 50px;
+    font-weight: bolder;
+}
+/* NOTIFICATIONS */
+ .notifications {
+   margin-top: 40px;
+   margin-left: 30px;
+   background: white; 
+   border-radius: 10px;
+   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+   padding: 20px;
+   width: 92%;
+   display: flex;
+}
+.noti1, .noti2{
+    width: 50%;
+    padding: 10px;
+}
+.notifications h3 {
+   margin-bottom: 15px;
+   font-size: 1.8rem;
+   color: #273c75;
+}
+.notification-item {
+   background: #f1f2f6;
+   margin-bottom: 10px;
+   border-left: 5px solid #0097e6;
+   padding: 10px;
+   border-radius: 5px;
+   font-size: 1.2rem;
+   text-align: center;   
+}
+.notification-item span {
+   display: block;
+   color: #718093;
+   font-size: 0.9rem;
+   text-align: left;
+   margin-left: 20px;
+   margin-top: 10px;
+}
+ .notification-item:hover{
+    background-color: rgb(200, 200, 200);
+ }
+  footer {
+    background: #2d3436;
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+    font-size: 1.4rem;    
+  }
+/* Responsive Design */
+@media (max-width: 1200px) {        
+    nav h1 {
+        font-size: 2.2rem;
+        margin-left: 50px;
+        margin-top: 0px; 
+        flex-direction: row;
+    }
+   #image{
+        width:50px;
+        height: 50px;
+    }
+    #logo{
+        font-size: 2.2rem;
+    }
+    #current-date{
+        margin-left: 50px;
+        width: 25%;
+        font-size: 1.5rem;
+        border-radius: 10px;
+        height: 45px;
+    }
+      #idno {
+        margin-left: 50px;
+        width: 25%;
+        font-size: 1.5rem;
+        border-radius: 10px;
+        height: 30px;
+    }
+  .menu {
+        width: 40%;
+        gap: 50px;
+    }
+    .btn {
+        font-size: 1.5rem;
+        width: 95%;
+        height: 40px;
+    }
+    .container {
+        width: 90%;
+        margin-left: 0;
+        margin-top: 15px;
+        border-radius: 20px;
+    }
+    .welcome h2 {
+        font-size: 2.5rem;
+        margin-left: 0;
+        text-align: center;
+    }
+    .dashboard1, .dashboard2 {
+        width: 90%;
+        margin-left: 0;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+    .dash {
+        width: 45%;
+        height: 140px;
+    }
+    .notifications {
+        flex-direction: column;
+        width: 95%;
+    }
+    .noti1, .noti2 {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+}
+/* Small screens: max-width 768px */
+@media (max-width: 768px) {
+    nav h1 {
+        font-size: .8rem;
+        margin-left: 10px;
+        margin-top: 0px; 
+        flex-direction: row;
+    }
+    #image{
+        width:30px;
+        height: 30px;
+    }
+    #logo{
+        font-size: 1rem;
+    }
+    #current-date{
+        margin-left: 5px;
+        width: 40%;
+        font-size: .6rem;
+        border-radius: 10px;
+        height: 20px;
+    }
+      #idno {
+        margin-left: 10px;
+        width: 40%;
+        font-size: .6rem;
+        border-radius: 10px;
+        height: 12px;
+    }
+    .profile img {
+        width: 60px;
+        height: 60px;
+    }
+    .profile h3 {
+        font-size: 1.2rem;
+    }
+    .menu {
+        width: 60%;
+        gap: 20px;
+    }
+    .btn {
+        font-size: 1rem;
+        width: 95%;
+        height: 40px;
+    }
+     .container {
+        width: 62%;
+        margin-left: 0px;
+        margin-right: 0px;
+        margin-top: 10px;
+        padding: 6px;
+        border-radius: 20px;
+        height: auto;
+    }
+    .welcome h2 {
+        font-size: 2rem;
+    }
+    .dashboard1, .dashboard2 {
+        flex-direction: column;
+        width: 80%;
+        margin-left: 0px;
+        gap: 15px;
+    }
+    .dash {
+        width: 80%;
+        height: 120px;
+        margin-left: 50px;
+    }
+    .dash p{
+        font-size: 1.2rem;
+    }
+    .notifications {
+        flex-direction: column;
+        width: 95%;
+        margin-left: 0;
+    }
+    footer {
+        font-size: 1.2rem;
+    }
+}
+</style>
+</head>
+<body>
+          <!-- Popup -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup">
+    <h2>👋 Hello,Abhay Kumar!</h2>
+    <p>Admin User</p>
+    <p>Last Login: 2025-10-20</p>
+    <canvas id="progressChart"></canvas>
+    <p>Keep up the great work! 🌱</p>
+    <button onclick="closePopup()">Continue</button>
+  </div>
+</div>
+    <!-- navbar  -->
+<nav>
+    <img  id="image" src="https://png.pngtree.com/png-clipart/20240619/original/pngtree-an-open-book-logo-png-image_15367612.png" alt="logo">
+     <p id="logo">LMS</p>
+     <span id="current-date"></span>
+    <h1>Student Dashboard</h1>
+    <p id="idno">ID: BCA23004</p>
+</nav>
+<!-- main  -->
+<div class="main">
+    <!-- menu -->
+  <div class="menu" id="sidebar">
+       <div class="profile">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profile">
+            <h3>Raj Kishor Pradhan</h3>
+      </div>
+    <a href="student.html" class="btn" >🏠 Home</a>
+    <a href="applyleave.html" class="btn" >📝 Apply Leave</a>
+    <a href="history.html" class="btn" >📅 Leave History</a>
+    <a href="attandence.html" class="btn" >📊 Attendance</a>
+    <a href="help" class="btn" >❓Help</a>
+    <a href="about.html" class="btn" >🗓 About</a>
+     <a href="login.html" class="btn" > 🔑Logout</a>
+   </div>
+<!-- container -->
+ <div class="container">
+           <!-- welcome  -->
+        <div class="welcome">
+            <h2>Welcome, Raj! 👋</h2>
+            <big>Here’s what’s happening with your account today.</big>
+        </div>
+        <!-- dashboard -->
+           <div class="dashboard1">
+                <div class="dash">
+                    <div  id="dash1"> 📅 </div>
+                    <p>Leaves Applied</p>
+                     <p><strong>5</strong> This Month</p>
+                </div>
+           
+             <div class="dash"> 
+                 <div id="dash1"> ✅ </div>
+                    <p>Leaves Approved</p>
+                    <p><strong>4</strong> Approved</p>
+            </div>
+          </div>
+          <div class="dashboard2">
+             <div class="dash">
+                    <div id="dash1"> 🕒 </div>
+                    <p>Pending Requests</p>
+                    <p><strong>1</strong> Waiting</p>
+             </div>
+             <div class="dash">
+                    <div id="dash1">📈</div>
+                    <p>Attendance</p>
+                    <p><strong>92%</strong> Present</p>
+             </div>
+          </div>
+            <!-- NOTIFICATIONS -->
+          <div class="notifications">
+            <div  class="noti1">
+                <h3>Recent Notifications</h3>
+                <div class="notification-item">
+                    New leave policy updated for semester exams.
+                    <span>2 days ago</span>
+                </div>
+                <div class="notification-item">
+                    Your leave request (dated 25 Sep 2025) is approved.
+                    <span>5 days ago</span>
+                </div>
+                <div class="notification-item">
+                    College will remain closed on 15 Oct for festival.
+                    <span>1 week ago</span>
+                </div>
+             </div>
+               <div  class="noti2">
+                <h3>Upcoming Notifications</h3>
+                <div class="notification-item">
+                    For Upcoming exams the requrired  attandence is 75%.
+                </div>
+                <div class="notification-item">
+                    The Admit Card will be Enabled before a Week  of Exam.
+               </div>
+             </div>
+         </div>
+     </div>
+</div>
+<!-- footer -->
+ <footer>
+        <p>&copy; 2025 Student Leave Management System. All rights reserved.</p>
+ </footer>
+<script>
+   // date show 
+    function showDate() {
+    const dateSpan = document.getElementById("current-date");
+    const now = new Date();
+    // Options for formatted date
+    const options = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
+    // Format: Monday, September 28, 2025
+    const formattedDate = now.toLocaleDateString('en-US', options);
+    dateSpan.textContent = formattedDate;
+ }
+showDate();
+setInterval(showDate, 60000);
+//pop -up
+function openPopup() {
+  document.getElementById("popupOverlay").style.display = "flex";
+  drawChart();
+}
+function closePopup() {
+  document.getElementById("popupOverlay").style.display = "none";
+}
+window.onload = openPopup;
+function drawChart() {
+  const ctx = document.getElementById("progressChart").getContext("2d");
+  let percentage = 0;
+  const target = 80; 
+  const chart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Completed', 'Remaining'],
+      datasets: [{
+        data: [percentage, 100 - percentage],
+        backgroundColor: ['#ffdd57', 'rgba(255, 255, 255, 0.2)'],
+        borderWidth: 0
+      }]
+    },
+    options: {
+      cutout: '70%',
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: false }
+      },
+      animation: false
+    },
+    plugins: [{
+      id: 'centerText',
+      afterDraw: (chart) => {
+        const { ctx, width, height } = chart;
+        ctx.save();
+        ctx.font = "bold " + (height / 4) + "px Poppins";
+        ctx.fillStyle = "#ffffff";
+        ctx.textBaseline = "middle";
+        const text = percentage + "%";
+        const textX = (width - ctx.measureText(text).width) / 2;
+        const textY = height / 2;
+        ctx.fillText(text, textX, textY);
+        ctx.restore();
+      }
+    }]
+  });
+  const interval = setInterval(() => {
+    if (percentage < target) {
+      percentage++;
+      chart.data.datasets[0].data = [percentage, 100 - percentage];
+      chart.update();
+    } else {
+      clearInterval(interval);
+    }
+  }, 30);
+}
+</script>
+</body>
+</html>

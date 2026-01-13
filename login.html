@@ -286,11 +286,11 @@
         <a href="#" id="btn3"onclick="changeplaceholder('students', this)">STUDENTS</a>
     </div>
     
-           <div class="main">
-           <input type="text" id="input" placeholder="Enrollment No. / Mobile No." required>
-          <input type="password" id="password" placeholder="Password" required>
-           <button class="button"> Login</button>
-           </div>
+           <form class="main" action="login" method="POST">
+             <input type="text" name="username" id="input" placeholder="Enrollment No. / Mobile No." required>
+             <input type="password" name="password" id="password" placeholder="Password" required>
+             <button type="submit" class="button">Login</button>
+         </form>
            <a  id="signup" href="signup.html">Register Now</a>
        
     <div class="links">
@@ -363,7 +363,7 @@ document.querySelector("button").addEventListener("click", function() {
         } else if(selectedUserType === "faculty"){
             window.location.href = "/department/department.html";
         } else {
-            window.location.href = "students_dashboard.html";
+            window.location.href = "/students/about.html";
         }
     } else {
         alert("Invalid ID or Password!");

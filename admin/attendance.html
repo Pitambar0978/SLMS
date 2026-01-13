@@ -1,10 +1,10 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Attendance</title>
-    <style>
+    <title>Admin Dashboard JSP</title>
+      <style>
       *{
     margin: 0;
     padding: 0;
@@ -192,7 +192,6 @@ nav h1{
    
 }
 .record{
-
     font-size:2.2rem;
     font-weight: bold;
     text-align: center;
@@ -513,95 +512,132 @@ table tr:hover {
 }
     </style>
 </head>
+
 <body>
+
+<!-- ======================= NAVBAR ======================= -->
 <nav>
     <span class="menu-toggle" onclick="openMenu()">☰</span>
-    <img  id="image" src="https://png.pngtree.com/png-clipart/20240619/original/pngtree-an-open-book-logo-png-image_15367612.png" alt="logo">
-     <p id="logo">LMS</p>
-      <span id="current-date"></span>
+    <img id="image" src="https://png.pngtree.com/png-clipart/20240619/original/pngtree-an-open-book-logo-png-image_15367612.png" alt="logo">
+    <p id="logo">LMS</p>
+    <span id="current-date"></span>
     <h1>Admin Dashboard</h1>
-    <p id="idno"> ID No.: AD2078</p>
-   
+    <p id="idno">ID No.: AD2078</p>
 </nav>
-<!-- main  -->
+
 <div class="main">
-    <!-- menu -->
-  <div class="menu" id="sidebar">
-      <span class="close-btn" onclick="closeMenu()">×</span>
-     <div class="photo">👥</div>
+
+<!-- ======================= SIDEBAR ======================= -->
+<div class="menu" id="sidebar">
+    <span class="close-btn" onclick="closeMenu()">×</span>
+    <div class="photo">👥</div>
     <p id="name">Abhay Kumar</p>
-    <a href="admin.html" class="btn">🏠 Home</a>
-    <a href="attendance.html" class="btn">📊 Attendance Records</a>
-    <a href="about.html" class="btn">🗓 About</a>
-    <a href="help.html" class="btn">❓Help</a>
-    <a href="/main/login.html" class="btn">🔑Logout</a>
-   </div>
 
-   
+    <a href="admin.jsp" class="btn">🏠 Home</a>
+    <a href="attendance.jsp" class="btn">📊 Attendance Records</a>
+    <a href="about.jsp" class="btn">🗓 About</a>
+    <a href="help.jsp" class="btn">❓Help</a>
+    <a href="login.jsp" class="btn">🔑Logout</a>
+</div>
 
-<!-- container -->
- <div class="container">
-           <!-- welcome  -->
-        <div class="welcome">
-            <h2>Welcome, Abhay 👋</h2>
-            <big>Manage student leave requests and oversee the system efficiently.</big>
-        </div>
-        <div class="options">
+<!-- ======================= CONTAINER ======================= -->
+<div class="container">
+
+    <div class="welcome">
+        <h2>Welcome, Abhay 👋</h2>
+        <big>Manage student leave requests and oversee the system efficiently.</big>
+    </div>
+
+    <!-- ======================= FILTER FORM ======================= -->
+    <form method="get">
+    <div class="options">
         <div class="record">
             <p>Department :-</p>
-            <select id="department" required onchange="updateBatchAndSemester()" required>
-               <option value="">-- Select Department --</option>
-               <option value="computer-science" data-duration="4">Computer Science & Engineering</option>
-               <option value="civil-engineering" data-duration="4">Civil Engineering</option>
-               <option value="mechanical-engineering" data-duration="4">Mechanical Engineering</option>
-               <option value="electrical-engineering" data-duration="4">Electrical Engineering</option>
-               <option value="electronics-communication" data-duration="4 ">Electronics & Communication Engineering</option>
-               <option value="management" data-duration="2">Management</option>
-               <option value="commerce" data-duration="3">Commerce</option>
-               <option value="pharmacy" data-duration="4">Pharmacy</option>
-               <option value="nursing" data-duration="4">Nursing</option>
-               <option value="law" data-duration="3">Law</option>
-               <option value="education"data-duration="2">Education (B.Ed / M.Ed)</option>
-               <option value="agriculture" data-duration="4">Agriculture</option>
-               <option value="hotel-management" data-duration="3">Hotel Management</option>
-               <option value="paramedical" data-duration="2">Paramedical</option>
-               <option value="arts-science" data-duration="43">Arts & Science</option>
-        </select>
-    </div>
-    <div class="record">
-         <p>Batch :-</p>
-            <select id="batch" name="depart" required>
-            <option value="">-- Select Batch --</option>
-            <option value="2020-2024">2020-2024</option>
-            <option value="2021-2025">2021-2025</option>
-            <option value="2022-2026">2022-2026</option>
-            <option value="2023-2027">2023-2027</option>
-            <option value="2024-2028">2024-2028</option>
-            <option value="2025-2029">2025-2029</option>
+            <select id="department" name="dept" required>
+                <option value="">-- Select Department --</option>
+                <option value="computer-science">Computer Science & Engineering</option>
+                <option value="civil-engineering">Civil Engineering</option>
+                <option value="mechanical-engineering">Mechanical Engineering</option>
+                <option value="electrical-engineering">Electrical Engineering</option>
+                <option value="electronics-communication">Electronics & Communication Engineering</option>
+                <option value="management">Management</option>
+                <option value="commerce">Commerce</option>
+                <option value="pharmacy">Pharmacy</option>
+                <option value="nursing">Nursing</option>
+                <option value="law">Law</option>
+                <option value="education">Education</option>
+                <option value="agriculture">Agriculture</option>
+                <option value="hotel-management">Hotel Management</option>
+                <option value="paramedical">Paramedical</option>
+                <option value="arts-science">Arts & Science</option>
             </select>
-    </div>
-     <div class="record">
-          <p>Semester:-</p>
-            <select id="semester" name="depart" required>
-            <option value="">-- Select Semester --</option>
-            <option value="1st-semester">1st Semester</option>
-            <option value="2nd-semester">2nd Semester</option>
-            <option value="3rd-semester">3rd Semester</option>
-            <option value="4th-semester">4th Semester</option>
-            <option value="5th-semester">5th Semester</option>
-            <option value="6th-semester">6th Semester</option>
-            <option value="7th-semester">7th Semester</option>
-            <option value="8th-semester">8th Semester</option>
-            </select>
-     </div>
-      
-  </div>
-<div class="options2">
- 
+        </div>
 
-        <button id="btn">Search</button>
-</div>
-<table id="table">
+        <div class="record">
+            <p>Batch :-</p>
+            <select id="batch" name="batch" required>
+                <option value="">-- Select Batch --</option>
+                <option value="2020-2024">2020-2024</option>
+                <option value="2021-2025">2021-2025</option>
+                <option value="2022-2026">2022-2026</option>
+                <option value="2023-2027">2023-2027</option>
+                <option value="2024-2028">2024-2028</option>
+                <option value="2025-2029">2025-2029</option>
+            </select>
+        </div>
+
+        <div class="record">
+            <p>Semester :-</p>
+            <select name="semester" required>
+                <option value="">-- Select Semester --</option>
+                <option value="1-semester">1st Semester</option>
+                <option value="2-semester">2nd Semester</option>
+                <option value="3-semester">3rd Semester</option>
+                <option value="4-semester">4th Semester</option>
+                <option value="5-semester">5th Semester</option>
+                <option value="6-semester">6th Semester</option>
+                <option value="7-semester">7th Semester</option>
+                <option value="8-semester">8th Semester</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="options2">
+        <button type="submit" id="btn">Search</button>
+    </div>
+    </form>
+
+    <!-- ======================= JSP STUDENT LIST LOGIC ======================= -->
+<%
+    class Student {
+        String roll, enroll, name, father, dept, batch, semester;
+        int attendance;
+
+        Student(String roll, String enroll, String name, String father,
+                String dept, String batch, String semester, int attendance) {
+            this.roll = roll;
+            this.enroll = enroll;
+            this.name = name;
+            this.father = father;
+            this.dept = dept;
+            this.batch = batch;
+            this.semester = semester;
+            this.attendance = attendance;
+        }
+    }
+
+    java.util.ArrayList<Student> students = new java.util.ArrayList<>();
+
+    students.add(new Student("CSE101", "EN001", "Ravi Kumar", "Sunil Kumar", "computer-science", "2022-2026", "1-semester", 80));
+    students.add(new Student("CSE102", "EN002", "Priya Sharma", "Ramesh Sharma", "computer-science", "2022-2026", "1-semester", 72));
+    students.add(new Student("ME101", "EN020", "Neha Singh", "Amit Singh", "mechanical-engineering", "2020-2024", "5-semester", 85));
+    students.add(new Student("CE101", "EN010", "Rahul Yadav", "Vikas Yadav", "civil-engineering", "2021-2025", "3-semester", 65));
+    students.add(new Student("CSE104", "EN023", "Priya Sharma", "Ramesh Sharma", "computer-science", "2022-2026", "2-semester", 75));
+%>
+
+    <!-- ======================= RESULT TABLE ======================= -->
+
+<table id="table" border="1" cellpadding="10">
   <thead>
     <tr>
       <th>Serial No.</th>
@@ -616,258 +652,56 @@ table tr:hover {
       <th>Admit Card</th>
     </tr>
   </thead>
-  <tbody></tbody>
+
+<tbody>
+<%
+    String dept = request.getParameter("dept");
+    String batch = request.getParameter("batch");
+    String sem = request.getParameter("semester");
+
+    int i = 0;
+
+    if (dept != null && batch != null && sem != null) {
+        for (Student s : students) {
+            if (s.dept.equals(dept) && s.batch.equals(batch) && s.semester.equals(sem)) {
+                i++;
+%>
+
+<tr>
+    <td><%= i %></td>
+    <td><%= s.roll %></td>
+    <td><%= s.enroll %></td>
+    <td><%= s.name %></td>
+    <td><%= s.father %></td>
+    <td><%= s.dept %></td>
+    <td><%= s.batch %></td>
+    <td><%= s.semester %></td>
+    <td><%= s.attendance %>%</td>
+    <td><%= (s.attendance >= 75) ? "Eligible ✔" : "Not Eligible ❌" %></td>
+</tr>
+
+<%
+            }
+        }
+
+        if (i == 0) {
+%>
+<tr>
+    <td colspan="10" style="text-align:center;color:red;">No Student Found</td>
+</tr>
+<%
+        }
+    }
+%>
+</tbody>
 </table>
-  </div>
+
+</div>
 </div>
 
- <footer>
-        <p>&copy; 2025 Student Leave Management System. All rights reserved.</p>
-    </footer>
+<footer>
+    <p>&copy; 2025 Student Leave Management System. All rights reserved.</p>
+</footer>
 
-  <!-- JAVA SCRIPT -->
-      
-<script>
-     
-      // date show 
-    function showDate() {
-    const dateSpan = document.getElementById("current-date");
-    const now = new Date();
-
-    // Options for formatted date
-    const options = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
-    
-    // Format: Monday, September 28, 2025
-    const formattedDate = now.toLocaleDateString('en-US', options);
-
-    dateSpan.textContent = formattedDate;
-}
-
-// Call once on page load
-showDate();
-
-// Optional: Update every minute
-setInterval(showDate, 60000);
-
-    //menu open close
-    function closeMenu() {
-        document.getElementById("sidebar").classList.add("hidden");
-    }
-
-    function openMenu() {
-        document.getElementById("sidebar").classList.remove("hidden");
-    }
-
-    // department and semester select
-function updateBatchAndSemester() {
-  const departmentSelect = document.getElementById("department");
-  const selectedOption = departmentSelect.options[departmentSelect.selectedIndex];
-  const duration = parseInt(selectedOption.dataset.duration || 0);
-
-  const batchSelect = document.getElementById("batch");
-  const semesterSelect = document.getElementById("semester");
-
-  // Clear old options
-  batchSelect.innerHTML = '<option value="">-- Select Batch --</option>';
-  semesterSelect.innerHTML = '<option value="">-- Select Semester --</option>';
-
-  if (!duration) return; // Exit if no department selected
-
-  // Generate Batches (last 5 years)
-  const currentYear = new Date().getFullYear();
-  for (let i = 0; i < 5; i++) {
-    const startYear = currentYear - i;
-    const endYear = startYear + duration;
-    const batchValue = `${startYear}-${endYear}`;
-    const opt = document.createElement("option");
-    opt.value = batchValue;
-    opt.textContent = batchValue;
-    batchSelect.appendChild(opt);
-  }
-
-  // Generate Semesters
-  const totalSemesters = duration * 2; // Each year has 2 semesters
-  for (let i = 1; i <= totalSemesters; i++) {
-    const opt = document.createElement("option");
-    opt.value = `${i}-semester`;
-    opt.textContent = `${i}${getOrdinal(i)} Semester`;
-    semesterSelect.appendChild(opt);
-  }
-}
-
-// Helper function to add ordinal suffix (1st, 2nd, 3rd, 4th...)
-function getOrdinal(n) {
-  if (n === 1) return "st";
-  if (n === 2) return "nd";
-  if (n === 3) return "rd";
-  return "th";
-}
-
-
-//attenadne name
-
-function closeMenu() {
-    document.getElementById("sidebar").classList.add("hidden");
-}
-
-function openMenu() {
-    document.getElementById("sidebar").classList.remove("hidden");
-}
-
-// ✅ Department & Semester Dropdowns
-function updateBatchAndSemester() {
-  const departmentSelect = document.getElementById("department");
-  const selectedOption = departmentSelect.options[departmentSelect.selectedIndex];
-  const duration = parseInt(selectedOption.dataset.duration || 0);
-
-  const batchSelect = document.getElementById("batch");
-  const semesterSelect = document.getElementById("semester");
-
-  batchSelect.innerHTML = '<option value="">-- Select Batch --</option>';
-  semesterSelect.innerHTML = '<option value="">-- Select Semester --</option>';
-
-  if (!duration) return;
-
-  const currentYear = new Date().getFullYear();
-  for (let i = 0; i < 5; i++) {
-    const startYear = currentYear - i;
-    const endYear = startYear + duration;
-    const opt = document.createElement("option");
-    opt.value = `${startYear}-${endYear}`;
-    opt.textContent = `${startYear}-${endYear}`;
-    batchSelect.appendChild(opt);
-  }
-
-  const totalSemesters = duration * 2;
-  for (let i = 1; i <= totalSemesters; i++) {
-    const opt = document.createElement("option");
-    opt.value = `${i}-semester`;
-    opt.textContent = `${i}${getOrdinal(i)} Semester`;
-    semesterSelect.appendChild(opt);
-  }
-}
-
-function getOrdinal(n) {
-  if (n === 1) return "st";
-  if (n === 2) return "nd";
-  if (n === 3) return "rd";
-  return "th";
-}
-
-// ✅ Sample Students Data
-const students = [
-  // Computer Science & Engineering
-  { roll: "CSE101", enroll: "EN001", name: "Ravi Kumar", father: "Sunil Kumar", dept: "computer-science", batch: "2022-2026", semester: "1-semester", attendance: 80 },
-  { roll: "CSE102", enroll: "EN002", name: "Priya Sharma", father: "Ramesh Sharma", dept: "computer-science", batch: "2022-2026", semester: "1-semester", attendance: 72 },
-  { roll: "CE101", enroll: "EN010", name: "Rahul Yadav", father: "Vikas Yadav", dept: "civil-engineering", batch: "2021-2025", semester: "3-semester", attendance: 65 },
-  { roll: "ME101", enroll: "EN020", name: "Neha Singh", father: "Amit Singh", dept: "mechanical-engineering", batch: "2020-2024", semester: "5-semester", attendance: 85 },
-  { roll: "CSE103", enroll: "EN020", name: "Ravi Kumar", father: "Sunil Kumar", dept: "computer-science", batch: "2022-2026", semester: "1-semester", attendance: 80 },
-  { roll: "CSE104", enroll: "EN023", name: "Priya Sharma", father: "Ramesh Sharma", dept: "computer-science", batch: "2022-2026", semester: "2-semester", attendance: 75 },
-  { roll: "CSE105", enroll: "EN013", name: "Ankit Verma", father: "Vijay Verma", dept: "computer-science", batch: "2023-2027", semester: "1-semester", attendance: 88 },
-
-  // Civil Engineering
-  { roll: "CE103", enroll: "EN012", name: "Rahul Yadav", father: "Vikas Yadav", dept: "civil-engineering", batch: "2021-2025", semester: "3-semester", attendance: 65 },
-  { roll: "CE102", enroll: "EN011", name: "Pooja Singh", father: "Ramesh Singh", dept: "civil-engineering", batch: "2021-2025", semester: "4-semester", attendance: 82 },
-
-  // Mechanical Engineering
-  { roll: "ME104", enroll: "EN029", name: "Neha Singh", father: "Amit Singh", dept: "mechanical-engineering", batch: "2021-2025", semester: "5-semester", attendance: 85 },
-  { roll: "ME102", enroll: "EN021", name: "Rohan Sharma", father: "Sunil Sharma", dept: "mechanical-engineering", batch: "2020-2024", semester: "6-semester", attendance: 78 },
-
-  // Electrical Engineering
-  { roll: "EE101", enroll: "EN030", name: "Sneha Gupta", father: "Amit Gupta", dept: "electrical-engineering", batch: "2022-2026", semester: "2-semester", attendance: 88 },
-  { roll: "EE102", enroll: "EN031", name: "Aditya Singh", father: "Ramesh Singh", dept: "electrical-engineering", batch: "2022-2026", semester: "3-semester", attendance: 90 },
-
-  // Electronics & Communication
-  { roll: "ECE101", enroll: "EN040", name: "Neha Rani", father: "Vikram Rani", dept: "electronics-communication", batch: "2023-2027", semester: "1-semester", attendance: 82 },
-  { roll: "ECE102", enroll: "EN041", name: "Kiran Kumar", father: "Sunil Kumar", dept: "electronics-communication", batch: "2023-2027", semester: "2-semester", attendance: 76 },
-
-  // Management
-  { roll: "MBA101", enroll: "EN050", name: "Varun Sharma", father: "Rajesh Sharma", dept: "management", batch: "2024-2026", semester: "1-semester", attendance: 85 },
-  { roll: "MBA102", enroll: "EN051", name: "Divya Gupta", father: "Amit Gupta", dept: "management", batch: "2024-2026", semester: "2-semester", attendance: 80 },
-
-  // Pharmacy
-  { roll: "PHAR101", enroll: "EN060", name: "Suman Rani", father: "Vikram Rani", dept: "pharmacy", batch: "2021-2025", semester: "3-semester", attendance: 78 },
-  { roll: "PHAR102", enroll: "EN061", name: "Ajay Kumar", father: "Sunil Kumar", dept: "pharmacy", batch: "2021-2025", semester: "4-semester", attendance: 92 },
-
-  // Nursing
-  { roll: "NUR101", enroll: "EN070", name: "Anjali Singh", father: "Rajesh Singh", dept: "nursing", batch: "2022-2026", semester: "1-semester", attendance: 88 },
-  { roll: "NUR102", enroll: "EN071", name: "Rahul Kumar", father: "Vikram Kumar", dept: "nursing", batch: "2022-2026", semester: "2-semester", attendance: 84 },
-
-  // Law
-  { roll: "LAW101", enroll: "EN080", name: "Simran Rani", father: "Sunil Rani", dept: "law", batch: "2023-2026", semester: "1-semester", attendance: 90 },
-  { roll: "LAW102", enroll: "EN081", name: "Amit Singh", father: "Ramesh Singh", dept: "law", batch: "2023-2026", semester: "2-semester", attendance: 86 },
-
-  // Education
-  { roll: "EDU101", enroll: "EN090", name: "Ritika Sharma", father: "Vikram Sharma", dept: "education", batch: "2024-2026", semester: "1-semester", attendance: 82 },
-  { roll: "EDU102", enroll: "EN091", name: "Nikhil Kumar", father: "Amit Kumar", dept: "education", batch: "2024-2026", semester: "2-semester", attendance: 79 },
-
-  // Agriculture
-  { roll: "AGRI101", enroll: "EN100", name: "Priya Rani", father: "Sunil Rani", dept: "agriculture", batch: "2021-2025", semester: "1-semester", attendance: 87 },
-  { roll: "AGRI102", enroll: "EN101", name: "Vikas Kumar", father: "Ramesh Kumar", dept: "agriculture", batch: "2021-2025", semester: "2-semester", attendance: 81 },
-
-  // Hotel Management
-  { roll: "HM101", enroll: "EN110", name: "Ankit Sharma", father: "Vikram Sharma", dept: "hotel-management", batch: "2023-2026", semester: "1-semester", attendance: 83 },
-  { roll: "HM102", enroll: "EN111", name: "Riya Singh", father: "Sunil Singh", dept: "hotel-management", batch: "2023-2026", semester: "2-semester", attendance: 88 },
-
-  // Paramedical
-  { roll: "PM101", enroll: "EN120", name: "Rohit Kumar", father: "Amit Kumar", dept: "paramedical", batch: "2024-2026", semester: "1-semester", attendance: 79 },
-  { roll: "PM102", enroll: "EN121", name: "Sneha Rani", father: "Vikram Rani", dept: "paramedical", batch: "2024-2026", semester: "2-semester", attendance: 85 },
-
-  // Arts & Science
-  { roll: "AS101", enroll: "EN130", name: "Aman Singh", father: "Sunil Singh", dept: "arts-science", batch: "2020-2063", semester: "1-semester", attendance: 80 },
-  { roll: "AS102", enroll: "EN131", name: "Sakshi Rani", father: "Ramesh Rani", dept: "arts-science", batch: "2020-2063", semester: "2-semester", attendance: 88 },
-];
-
-
-
-// ✅ Show Students Based on Selected Filters
-document.getElementById("btn").addEventListener("click", function () {
-    const dept = document.getElementById("department").value;
-    const batch = document.getElementById("batch").value;
-    const semester = document.getElementById("semester").value;
-
-    const tableBody = document.querySelector("#table tbody");
-    tableBody.innerHTML = "";
-
-    if (!dept || !batch || !semester) {
-        tableBody.innerHTML = `<tr><td colspan="10" style="color:red; text-align:center;">⚠ Please select Department, Batch, and Semester</td></tr>`;
-        return;
-    }
-
-    const filtered = students.filter(stu =>
-        stu.dept === dept &&
-        stu.batch === batch &&
-        stu.semester === semester
-    );
-
-    if (filtered.length === 0) {
-        tableBody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:red;">No students found for this selection</td></tr>`;
-        return;
-    }
-
-    filtered.forEach((stu, index) => {
-        const row = document.createElement("tr");
-        row.innerHTML = `
-          <td>${index + 1}</td>
-          <td>${stu.roll}</td>
-          <td>${stu.enroll}</td>
-          <td>${stu.name}</td>
-          <td>${stu.father}</td>
-          <td>${stu.dept}</td>
-          <td>${stu.batch}</td>
-          <td>${stu.semester}</td>
-          <td>${stu.attendance}%</td>
-          <td>${stu.attendance >= 75 
-              ? `<button style="background:green;color:white;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;">Generate</button>` 
-              : `<span style="color:gray;">Not Eligible</span>`}</td>
-        `;
-        tableBody.appendChild(row);
-    });
-});
-
-
-
-
-    </script>
 </body>
 </html>
